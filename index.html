@@ -73,7 +73,12 @@
                     <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                 </button>
 
-                <button onclick="openHybridConfigModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow transition">
+                <button id="btnAdminModeToggle" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold shadow transition" title="Kawalan Pentadbir / Setiausaha">
+                    <i id="adminModeIcon" data-lucide="lock" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <span id="adminModeLabel">Mod Admin</span>
+                </button>
+
+                <button onclick="openHybridConfigModal()" class="admin-only-el hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow transition">
                     <i data-lucide="link" class="w-3.5 h-3.5"></i>
                     <span class="hidden sm:inline">Sambung Drive</span>
                 </button>
@@ -148,7 +153,7 @@
                         <div id="readinessBar" class="h-full bg-gradient-to-r from-ppd-navy to-emerald-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
                     </div>
                 </div>
-                <button onclick="requestClearTrialData()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-rose-200 bg-white hover:bg-rose-50 text-rose-600 text-xs font-bold transition">
+                <button onclick="requestClearTrialData()" class="admin-only-el hidden w-full items-center justify-center gap-2 px-3 py-2 rounded-xl border border-rose-200 bg-white hover:bg-rose-50 text-rose-600 text-xs font-bold transition">
                     <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
                     <span>Kosongkan Data Uji Lari</span>
                 </button>
@@ -329,7 +334,7 @@
                             <h3 class="text-lg font-extrabold text-ppd-navy mt-1">Perutusan &amp; Slide Pembentangan Pengerusi</h3>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="clearPerutusanData()" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">
+                            <button onclick="clearPerutusanData()" class="admin-only-el hidden items-center gap-1.5 px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                                 Kosongkan
                             </button>
@@ -389,7 +394,7 @@
                             <h3 class="text-lg font-extrabold text-ppd-navy mt-1">Minit Mesyuarat Sektor Pembelajaran Yang Lalu</h3>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="clearMinutesData()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">
+                            <button onclick="clearMinutesData()" class="admin-only-el hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                                 Kosongkan
                             </button>
@@ -495,7 +500,7 @@
                         <h2 class="text-2xl font-extrabold text-ppd-navy">Bahan Pembentangan 5 Unit &amp; Lain-Lain</h2>
                         <p class="text-sm text-slate-500">Pilih unit anda atau tab <strong>Lain-Lain</strong> untuk memuat naik Slide Pembentangan (.PPTX) dan Teks Pembentangan (.DOCX), kemudian klik terus untuk membentang.</p>
                     </div>
-                    <button onclick="clearAllUnitsData()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 text-xs font-bold transition">
+                    <button onclick="clearAllUnitsData()" class="admin-only-el hidden items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 text-xs font-bold transition">
                         <i data-lucide="trash-2" class="w-4 h-4"></i>
                         Kosongkan Semua Unit
                     </button>
@@ -967,50 +972,53 @@
                     <div id="tab9ArchiveDetailPane" class="lg:col-span-8 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5 min-h-[420px]"></div>
                 </div>
             </section>
-
         </main>
     </div>
 
-    <!-- ==================== OVERLAY PEMBENTANGAN SKRIN PENUH ==================== -->
-    <div id="presentationOverlay" class="fixed inset-0 z-50 hidden flex-col bg-slate-950 text-white">
-        <div class="px-4 sm:px-8 py-3.5 bg-ppd-navy border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-                <img src="https://drive.google.com/thumbnail?id=1sc4P8Nnx-A5D2SRq4iNbakvk4O4WGF3a&sz=w200" onerror="handleLogoError(this)" alt="Logo" class="ppd-official-logo w-9 h-9 object-contain bg-white rounded-xl p-1 shrink-0">
-                <div class="min-w-0">
-                    <p id="presHeaderKicker" class="text-[11px] font-bold uppercase tracking-wider text-amber-300 truncate">AGENDA MESYUARAT</p>
-                    <h3 id="presHeaderTitle" class="text-sm sm:text-base font-extrabold truncate">Pembentangan</h3>
+    <!-- ==================== MODAL KAWALAN ADMIN (SETIAUSAHA / URUS SETIA) ==================== -->
+    <div id="adminAccessModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="p-2 rounded-xl bg-amber-100 text-amber-800"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
+                    <h3 class="text-lg font-extrabold text-ppd-navy">Kawalan Pentadbir (Admin)</h3>
+                </div>
+                <button onclick="closeAdminModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+
+            <div id="adminLoginView" class="space-y-4">
+                <p class="text-xs text-slate-600 leading-relaxed">
+                    Paparan semasa berada dalam <strong>Mod Ahli Mesyuarat</strong>. Masukkan PIN Admin (Setiausaha / Urus Setia) untuk mengakses tetapan <em>Sambung Drive, Folder Drive, Kosongkan Data</em> dan <em>Padam Arkib</em>.
+                </p>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Kata Laluan PIN Admin</label>
+                    <input id="adminPinInput" type="password" maxlength="20" onkeydown="if(event.key==='Enter') verifyAdminPin()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono tracking-widest outline-none focus:ring-2 focus:ring-ppd-navy" placeholder="Masukkan PIN (Lalai: 28700)">
+                </div>
+                <div class="flex items-center justify-end gap-3 pt-1">
+                    <button onclick="closeAdminModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+                    <button onclick="verifyAdminPin()" class="px-4 py-2 rounded-xl bg-ppd-navy hover:bg-slate-800 text-white text-xs font-extrabold">Buka Kunci Admin</button>
                 </div>
             </div>
-            <div class="flex items-center gap-3">
-                <span id="presTimerDisplay" class="px-3 py-1 rounded-xl bg-white/10 font-mono text-xs font-bold text-amber-300">00:00</span>
-                <button onclick="togglePresNotes()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Nota Skrip</button>
-                <button onclick="closePresentation()" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-extrabold">Tutup (ESC)</button>
-            </div>
-        </div>
 
-        <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
-            <div class="flex-1 p-6 sm:p-12 flex flex-col justify-center bg-gradient-to-br from-slate-900 via-[#0f294a] to-slate-950 overflow-y-auto">
-                <div class="max-w-4xl mx-auto w-full space-y-6">
-                    <span id="presSlideKicker" class="inline-block px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-300 text-xs font-extrabold uppercase tracking-wider"></span>
-                    <h2 id="presSlideTitle" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight"></h2>
-                    <div id="presSlideBody" class="space-y-3 text-base sm:text-xl lg:text-2xl text-slate-200 leading-relaxed"></div>
+            <div id="adminUnlockedView" class="hidden space-y-4">
+                <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
+                    <p class="font-extrabold">Status: Mod Admin Aktif</p>
+                    <p>Butang <strong>Sambung Drive</strong>, <strong>Drive</strong>, <strong>Kosongkan Data Uji Lari</strong> dan <strong>Padam Arkib</strong> kini dipaparkan.</p>
+                </div>
+                <div class="space-y-2 border-t border-slate-100 pt-3">
+                    <label class="block text-xs font-bold text-slate-700">Tukar PIN Admin Baharu (Disimpan ke Drive)</label>
+                    <div class="flex gap-2">
+                        <input id="adminNewPinInput" type="text" maxlength="20" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono outline-none focus:ring-2 focus:ring-ppd-navy" placeholder="PIN baharu (min 4 aksara)">
+                        <button onclick="changeAdminPin()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">Simpan PIN</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                    <button onclick="lockAdminMode()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">
+                        <i data-lucide="lock" class="w-3.5 h-3.5"></i> Kunci Semula (Mod Ahli)
+                    </button>
+                    <button onclick="closeAdminModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Tutup</button>
                 </div>
             </div>
-
-            <div id="presNotesPanel" class="lg:w-96 bg-slate-900 border-t lg:border-t-0 lg:border-l border-white/10 p-5 overflow-y-auto space-y-2">
-                <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Teks Ucapan / Nota Pembentang</h4>
-                <p id="presSlideNotes" class="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line"></p>
-            </div>
-        </div>
-
-        <div class="px-6 py-3.5 bg-slate-900 border-t border-white/10 flex items-center justify-between">
-            <button onclick="prevPresSlide()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold">
-                <i data-lucide="chevron-left" class="w-4 h-4"></i> Sebelum
-            </button>
-            <span id="presSlideCounter" class="text-xs sm:text-sm font-extrabold text-amber-300">1 / 1</span>
-            <button onclick="nextPresSlide()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-ppd-navy text-xs sm:text-sm font-extrabold">
-                Seterusnya <i data-lucide="chevron-right" class="w-4 h-4"></i>
-            </button>
         </div>
     </div>
 
@@ -1149,6 +1157,8 @@
         const DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbzGFrD4PThbn0LiOdz-aMBcmgum9fXHOQb5rMfC2P1rte9K_boRZz5rF9CLQKlXwVdXNw/exec';
         const GAS_URL_STORAGE_KEY = 'ppd_bentong_spb_gas_api_url_v1';
         const LOCAL_STORAGE_KEY = 'ppd_bentong_spb_dashboard_v2';
+        const ADMIN_SESSION_KEY = 'ppd_bentong_spb_admin_unlocked_v1';
+        const DEFAULT_ADMIN_PIN = '28700';
         const EMBEDDED_SERVER_LOGO = "__SERVER_LOGO_PLACEHOLDER__";
 
         const OFFICIAL_VENUES = [
@@ -1248,6 +1258,7 @@
                 },
                 currentDecisions: [],
                 meetingArchives: [],
+                adminPin: DEFAULT_ADMIN_PIN,
                 attendees: JSON.parse(JSON.stringify(OFFICIAL_SECTOR_OFFICERS))
             };
         }
@@ -1256,6 +1267,7 @@
          * 2. KEADAAN APLIKASI & ENJIN SEGERAK AWAN (MOD HIBRID & APPS SCRIPT)
          * ============================================================================ */
         let appState = null;
+        let isAdminMode = false;
         let activeTab = 'hub';
         let activeUnitId = 'sisc';
         let selectedArchiveId = '';
@@ -1324,11 +1336,107 @@
             if (url) driveFolderUrl = url;
             const btn = document.getElementById('openDriveFolderBtn');
             if (!btn) return;
-            if (driveFolderUrl) {
+            if (driveFolderUrl && isAdminMode) {
                 btn.href = driveFolderUrl;
                 btn.classList.remove('hidden');
                 btn.classList.add('inline-flex');
+            } else {
+                btn.classList.add('hidden');
+                btn.classList.remove('inline-flex');
             }
+        }
+
+        function applyAdminVisibility() {
+            const adminEls = document.querySelectorAll('.admin-only-el');
+            adminEls.forEach(function (el) {
+                if (isAdminMode) {
+                    el.classList.remove('hidden');
+                    if (el.tagName === 'BUTTON' || el.tagName === 'A') {
+                        el.classList.add('inline-flex');
+                    }
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('inline-flex');
+                }
+            });
+
+            const toggleBtn = document.getElementById('btnAdminModeToggle');
+            const toggleIcon = document.getElementById('adminModeIcon');
+            const toggleLabel = document.getElementById('adminModeLabel');
+            if (toggleBtn && toggleIcon && toggleLabel) {
+                if (isAdminMode) {
+                    toggleBtn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/50 text-amber-200 text-xs font-extrabold shadow transition';
+                    toggleIcon.setAttribute('data-lucide', 'unlock');
+                    toggleLabel.textContent = 'Admin Aktif';
+                } else {
+                    toggleBtn.className = 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold shadow transition';
+                    toggleIcon.setAttribute('data-lucide', 'lock');
+                    toggleLabel.textContent = 'Mod Admin';
+                }
+            }
+            updateDriveLinkButton(driveFolderUrl);
+            refreshIcons();
+        }
+
+        function openAdminModal() {
+            const modal = document.getElementById('adminAccessModal');
+            const loginView = document.getElementById('adminLoginView');
+            const unlockedView = document.getElementById('adminUnlockedView');
+            if (isAdminMode) {
+                loginView.classList.add('hidden');
+                unlockedView.classList.remove('hidden');
+                document.getElementById('adminNewPinInput').value = '';
+            } else {
+                unlockedView.classList.add('hidden');
+                loginView.classList.remove('hidden');
+                document.getElementById('adminPinInput').value = '';
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+            if (!isAdminMode) {
+                setTimeout(function () { document.getElementById('adminPinInput').focus(); }, 100);
+            }
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('adminAccessModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function verifyAdminPin() {
+            const entered = (document.getElementById('adminPinInput').value || '').trim();
+            const actualPin = (appState && appState.adminPin) ? String(appState.adminPin).trim() : DEFAULT_ADMIN_PIN;
+            if (!entered || entered !== actualPin) {
+                showToast('PIN Admin tidak tepat. Sila cuba semula.', 'error');
+                return;
+            }
+            isAdminMode = true;
+            try { sessionStorage.setItem(ADMIN_SESSION_KEY, '1'); } catch (e) {}
+            closeAdminModal();
+            renderAllDataViews();
+            showToast('Mod Admin (Setiausaha) telah diaktifkan.', 'success');
+        }
+
+        function changeAdminPin() {
+            const newPin = (document.getElementById('adminNewPinInput').value || '').trim();
+            if (newPin.length < 4) {
+                showToast('PIN baharu mestilah sekurang-kurangnya 4 aksara.', 'warning');
+                return;
+            }
+            appState.adminPin = newPin;
+            saveState();
+            document.getElementById('adminNewPinInput').value = '';
+            showToast('PIN Admin baharu telah disimpan ke Google Drive!', 'success');
+        }
+
+        function lockAdminMode() {
+            isAdminMode = false;
+            try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (e) {}
+            closeAdminModal();
+            renderAllDataViews();
+            showToast('Dashboard dikunci semula ke Mod Ahli Mesyuarat.', 'info');
         }
 
         function mergeStateWithDefaults(raw) {
@@ -1360,6 +1468,7 @@
             }
             merged.currentDecisions = Array.isArray(raw.currentDecisions) ? raw.currentDecisions : [];
             merged.meetingArchives = Array.isArray(raw.meetingArchives) ? raw.meetingArchives : [];
+            merged.adminPin = raw.adminPin ? String(raw.adminPin) : DEFAULT_ADMIN_PIN;
             merged.attendees = (Array.isArray(raw.attendees) && raw.attendees.length) ? raw.attendees : def.attendees;
             return merged;
         }
@@ -2509,7 +2618,7 @@
                         '<p class="text-xs text-slate-500">Muat naik fail PPTX &amp; DOCX atau sunting terus slaid di bawah sebelum membentang.</p>' +
                     '</div>' +
                     '<div class="flex flex-wrap items-center gap-2">' +
-                        '<button onclick="clearSingleUnitData(\'' + meta.id + '\')" class="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">' +
+                        '<button onclick="clearSingleUnitData(\'' + meta.id + '\')" class="admin-only-el ' + (isAdminMode ? 'inline-flex' : 'hidden') + ' items-center gap-1.5 px-3 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">' +
                             '<i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Kosongkan' +
                         '</button>' +
                         '<button onclick="openPresentation(\'unit:' + meta.id + '\')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-ppd-navy hover:bg-slate-800 text-white text-xs font-extrabold shadow transition">' +
@@ -3845,7 +3954,7 @@
                         '<button onclick="openArchiveInTab9(\'' + arc.id + '\')" class="px-3 py-1.5 rounded-xl bg-ppd-navy hover:bg-slate-800 text-white text-xs font-bold transition">Lihat Penuh</button>' +
                         '<button onclick="downloadArchivedDecisionsWord(\'' + arc.id + '\')" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">Keputusan (.DOC)</button>' +
                         '<button onclick="downloadArchivedMinutesWord(\'' + arc.id + '\')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Minit (.DOC)</button>' +
-                        '<button onclick="deleteMeetingArchive(\'' + arc.id + '\')" class="p-1.5 rounded-xl text-rose-500 hover:bg-rose-50 transition" title="Padam Arkib"><i data-lucide="trash-2" class="w-4 h-4"></i></button>' +
+                        '<button onclick="deleteMeetingArchive(\'' + arc.id + '\')" class="admin-only-el ' + (isAdminMode ? 'inline-flex' : 'hidden') + ' p-1.5 rounded-xl text-rose-500 hover:bg-rose-50 transition" title="Padam Arkib"><i data-lucide="trash-2" class="w-4 h-4"></i></button>' +
                     '</div>' +
                 '</div>';
             }).join('');
@@ -4019,7 +4128,7 @@
                         '<h3 class="text-lg font-extrabold text-ppd-navy">' + escapeHtml(arc.title) + '</h3>' +
                         '<p class="text-xs text-slate-500 mt-0.5">' + escapeHtml((arc.date || '-') + ' • ' + (arc.venue || 'PPD Bentong') + ' • Diarkib: ' + (arc.archivedAt || '-')) + '</p>' +
                     '</div>' +
-                    '<button onclick="deleteMeetingArchive(\'' + arc.id + '\')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Padam Arkib</button>' +
+                    '<button onclick="deleteMeetingArchive(\'' + arc.id + '\')" class="admin-only-el ' + (isAdminMode ? 'inline-flex' : 'hidden') + ' items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Padam Arkib</button>' +
                 '</div>' +
                 '<div class="flex flex-wrap gap-2">' + tabsHtml + '</div>' +
                 '<div class="space-y-4">' + bodyHtml + '</div>';
@@ -4393,10 +4502,15 @@
             renderAttendanceSection();
             renderRecorderSection();
             renderArchivesTab();
+            applyAdminVisibility();
             refreshIcons();
         }
 
         document.addEventListener('DOMContentLoaded', function () {
+            try {
+                isAdminMode = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+            } catch (e) {}
+            applyAdminVisibility();
             refreshIcons();
             bootApplication();
         });
