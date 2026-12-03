@@ -994,9 +994,24 @@
                     <label class="block text-xs font-bold text-slate-700 mb-1">Kata Laluan PIN Admin</label>
                     <input id="adminPinInput" type="password" maxlength="20" onkeydown="if(event.key==='Enter') verifyAdminPin()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono tracking-widest outline-none focus:ring-2 focus:ring-ppd-navy" placeholder="Masukkan PIN (Lalai: 28700)">
                 </div>
-                <div class="flex items-center justify-end gap-3 pt-1">
-                    <button onclick="closeAdminModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
-                    <button onclick="verifyAdminPin()" class="px-4 py-2 rounded-xl bg-ppd-navy hover:bg-slate-800 text-white text-xs font-extrabold">Buka Kunci Admin</button>
+                <div class="flex items-center justify-between gap-3 pt-1">
+                    <button type="button" onclick="toggleAdminRecoveryBox()" class="text-xs font-bold text-sky-700 hover:underline">Lupa PIN Admin?</button>
+                    <div class="flex items-center gap-2">
+                        <button onclick="closeAdminModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+                        <button onclick="verifyAdminPin()" class="px-4 py-2 rounded-xl bg-ppd-navy hover:bg-slate-800 text-white text-xs font-extrabold">Buka Kunci Admin</button>
+                    </div>
+                </div>
+
+                <div id="adminRecoveryBox" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-200 space-y-2.5 text-xs text-amber-950">
+                    <p class="font-extrabold text-amber-900">Pemulihan PIN Admin (Khusus Pemilik / Setiausaha):</p>
+                    <p class="leading-relaxed">Masukkan <strong>No. Kad Pengenalan Setiausaha</strong> (seperti dalam senarai rasmi di Google Drive, contoh: <code>761110-06-5427</code>) untuk menetapkan semula PIN kepada <strong>28700</strong>:</p>
+                    <div class="flex gap-2">
+                        <input id="adminRecoveryIcInput" type="text" maxlength="20" onkeydown="if(event.key==='Enter') recoverAdminPinWithIc()" class="flex-1 px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-mono outline-none focus:ring-2 focus:ring-ppd-navy" placeholder="No. KP (cth: 761110-06-5427)">
+                        <button type="button" onclick="recoverAdminPinWithIc()" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold">Set Semula</button>
+                    </div>
+                    <p class="text-[11px] text-amber-800 pt-1 border-t border-amber-200/80">
+                        <strong>Cara Alternatif (Pemilik Drive):</strong> Buka Google Drive anda → folder <code>Dashboard_Mesyuarat_Sektor_Pembelajaran_PPD_Bentong</code> → buka fail <code>dashboard_state_ppd_bentong.json</code> dan lihat nilai pada <code>"adminPin"</code>.
+                    </p>
                 </div>
             </div>
 
@@ -1005,12 +1020,23 @@
                     <p class="font-extrabold">Status: Mod Admin Aktif</p>
                     <p>Butang <strong>Sambung Drive</strong>, <strong>Drive</strong>, <strong>Kosongkan Data Uji Lari</strong> dan <strong>Padam Arkib</strong> kini dipaparkan.</p>
                 </div>
-                <div class="space-y-2 border-t border-slate-100 pt-3">
-                    <label class="block text-xs font-bold text-slate-700">Tukar PIN Admin Baharu (Disimpan ke Drive)</label>
-                    <div class="flex gap-2">
-                        <input id="adminNewPinInput" type="text" maxlength="20" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono outline-none focus:ring-2 focus:ring-ppd-navy" placeholder="PIN baharu (min 4 aksara)">
-                        <button onclick="changeAdminPin()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">Simpan PIN</button>
+                <div class="space-y-2.5 border-t border-slate-100 pt-3">
+                    <p class="text-xs font-extrabold text-ppd-navy uppercase">Tukar Kata Laluan PIN Admin</p>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">1. Sahkan PIN Semasa (PIN Lama)</label>
+                        <input id="adminOldPinInput" type="password" maxlength="20" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono tracking-widest outline-none focus:ring-2 focus:ring-ppd-navy" placeholder="Masukkan PIN semasa">
                     </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">2. PIN Baharu</label>
+                            <input id="adminNewPinInput" type="password" maxlength="20" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono tracking-widest outline-none focus:ring-2 focus:ring-ppd-navy" placeholder="Min 4 aksara">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 mb-1">3. Sahkan PIN Baharu</label>
+                            <input id="adminConfirmPinInput" type="password" maxlength="20" onkeydown="if(event.key==='Enter') changeAdminPin()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono tracking-widest outline-none focus:ring-2 focus:ring-ppd-navy" placeholder="Ulang PIN baharu">
+                        </div>
+                    </div>
+                    <button onclick="changeAdminPin()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow-sm transition">Sahkan &amp; Simpan PIN Baharu ke Drive</button>
                 </div>
                 <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
                     <button onclick="lockAdminMode()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">
@@ -1382,10 +1408,14 @@
             const modal = document.getElementById('adminAccessModal');
             const loginView = document.getElementById('adminLoginView');
             const unlockedView = document.getElementById('adminUnlockedView');
+            const recBox = document.getElementById('adminRecoveryBox');
+            if (recBox) recBox.classList.add('hidden');
             if (isAdminMode) {
                 loginView.classList.add('hidden');
                 unlockedView.classList.remove('hidden');
+                document.getElementById('adminOldPinInput').value = '';
                 document.getElementById('adminNewPinInput').value = '';
+                document.getElementById('adminConfirmPinInput').value = '';
             } else {
                 unlockedView.classList.add('hidden');
                 loginView.classList.remove('hidden');
@@ -1397,6 +1427,37 @@
             if (!isAdminMode) {
                 setTimeout(function () { document.getElementById('adminPinInput').focus(); }, 100);
             }
+        }
+
+        function toggleAdminRecoveryBox() {
+            const recBox = document.getElementById('adminRecoveryBox');
+            if (!recBox) return;
+            recBox.classList.toggle('hidden');
+            if (!recBox.classList.contains('hidden')) {
+                document.getElementById('adminRecoveryIcInput').value = '';
+                document.getElementById('adminRecoveryIcInput').focus();
+            }
+        }
+
+        function recoverAdminPinWithIc() {
+            const rawIc = (document.getElementById('adminRecoveryIcInput').value || '').replace(/\D/g, '');
+            if (rawIc.length < 12) {
+                showToast('Sila masukkan 12 digit No. Kad Pengenalan penuh.', 'warning');
+                return;
+            }
+            const secOfficer = (appState && appState.attendees ? appState.attendees : []).find(function (a) {
+                return a.id === 'off-8' || /mohamad razi/i.test(a.name || '');
+            });
+            const validIc = secOfficer ? String(secOfficer.ic || '').replace(/\D/g, '') : '';
+            if (!validIc || rawIc !== validIc) {
+                showToast('No. Kad Pengenalan tidak sepadan dengan rekod Setiausaha di Google Drive.', 'error');
+                return;
+            }
+            appState.adminPin = DEFAULT_ADMIN_PIN;
+            saveState();
+            document.getElementById('adminRecoveryBox').classList.add('hidden');
+            document.getElementById('adminPinInput').value = DEFAULT_ADMIN_PIN;
+            showToast('Pengesahan berjaya! PIN Admin ditetapkan semula kepada ' + DEFAULT_ADMIN_PIN + '.', 'success');
         }
 
         function closeAdminModal() {
@@ -1420,15 +1481,29 @@
         }
 
         function changeAdminPin() {
+            const oldPin = (document.getElementById('adminOldPinInput').value || '').trim();
             const newPin = (document.getElementById('adminNewPinInput').value || '').trim();
+            const confirmPin = (document.getElementById('adminConfirmPinInput').value || '').trim();
+            const actualPin = (appState && appState.adminPin) ? String(appState.adminPin).trim() : DEFAULT_ADMIN_PIN;
+
+            if (!oldPin || oldPin !== actualPin) {
+                showToast('PIN semasa (PIN lama) tidak tepat. Penukaran dibatalkan.', 'error');
+                return;
+            }
             if (newPin.length < 4) {
                 showToast('PIN baharu mestilah sekurang-kurangnya 4 aksara.', 'warning');
                 return;
             }
+            if (newPin !== confirmPin) {
+                showToast('Pengesahan PIN baharu tidak sepadan. Sila taip semula.', 'warning');
+                return;
+            }
             appState.adminPin = newPin;
             saveState();
+            document.getElementById('adminOldPinInput').value = '';
             document.getElementById('adminNewPinInput').value = '';
-            showToast('PIN Admin baharu telah disimpan ke Google Drive!', 'success');
+            document.getElementById('adminConfirmPinInput').value = '';
+            showToast('PIN Admin baharu berjaya disahkan & disimpan ke Google Drive!', 'success');
         }
 
         function lockAdminMode() {
