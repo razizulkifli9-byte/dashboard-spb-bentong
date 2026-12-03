@@ -917,62 +917,14 @@
                             <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">Rakam Suara, Keputusan Semasa &amp; Draf Minit</h2>
                             <p class="text-xs sm:text-sm text-slate-200 mt-1">Ikut urutan mudah <strong>Langkah 1 → Langkah 2 → Langkah 3</strong> di bawah — berfungsi 100% automatik tanpa perlu tetapan AI.</p>
                         </div>
-                        <button onclick="generateAllMinutesAndDecisions()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-ppd-gold hover:bg-amber-400 text-ppd-navy text-xs sm:text-sm font-extrabold shadow-lg transition active:scale-95">
-                            <i data-lucide="wand-2" class="w-4 h-4"></i>
-                            <span>Jana Keputusan &amp; Draf Minit Sekaligus</span>
-                        </button>
-                    </div>
-
-                    <!-- Pintasan Lompat Terus Ke Setiap Langkah -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-white/15">
-                        <button onclick="scrollToRecorderSection('step1RecorderCard')" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-left transition">
-                            <span class="w-7 h-7 rounded-xl bg-rose-500 text-white font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
-                            <div class="min-w-0">
-                                <p class="text-xs font-extrabold text-white truncate">Rakam Suara &amp; Log</p>
-                                <p class="text-[11px] text-slate-300 truncate">Semasa mesyuarat berjalan</p>
-                            </div>
-                        </button>
-                        <button onclick="scrollToRecorderSection('decisionsSectionCard')" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-left transition">
-                            <span class="w-7 h-7 rounded-xl bg-emerald-500 text-white font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
-                            <div class="min-w-0">
-                                <p class="text-xs font-extrabold text-white truncate">Keputusan &amp; Maklum Balas</p>
-                                <p class="text-[11px] text-slate-300 truncate">WhatsApp, Word &amp; Menu 2</p>
-                            </div>
-                        </button>
-                        <button onclick="scrollToRecorderSection('draftMinutesSectionCard')" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-left transition">
-                            <span class="w-7 h-7 rounded-xl bg-amber-400 text-ppd-navy font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
-                            <div class="min-w-0">
-                                <p class="text-xs font-extrabold text-white truncate">Draf Minit Rasmi (.DOC)</p>
-                                <p class="text-[11px] text-slate-300 truncate">Masa tamat, nama &amp; Word</p>
-                            </div>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- ==================== LANGKAH 1: RAKAM SUARA & LOG TRANSKRIP ==================== -->
-                <div id="step1RecorderCard" class="bg-white rounded-3xl p-6 border-2 border-rose-200 shadow-sm space-y-5">
-                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
-                        <div class="flex items-center gap-3">
-                            <div id="recMicIconBox" class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 transition">
-                                <i data-lucide="mic" class="w-6 h-6"></i>
-                            </div>
-                            <div>
-                                <div class="flex items-center flex-wrap gap-2">
-                                    <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-extrabold uppercase">Langkah 1</span>
-                                    <h3 class="text-base sm:text-lg font-extrabold text-ppd-navy">Rakam Suara &amp; Catatan Mesyuarat</h3>
-                                    <span id="recStateBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Sedia Merakam</span>
-                                </div>
-                                <p class="text-xs text-slate-500 mt-0.5">Klik butang merah di kanan untuk mula merakam — tulisan suara akan terus muncul di kotak Log di bawah.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-3">
-                            <div class="px-4 py-2 rounded-2xl bg-slate-900 text-amber-300 font-mono text-base font-extrabold tracking-wider">
-                                <span id="recTimerDisplay">00:00:00</span>
-                            </div>
-                            <button id="recToggleBtn" onclick="toggleMeetingRecording()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-extrabold shadow-md transition active:scale-95">
-                                <i data-lucide="circle-dot" class="w-4 h-4"></i>
-                                <span>Mula Rakam &amp; Transkrip</span>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="openNewMeetingModal()" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-ppd-navy text-xs sm:text-sm font-extrabold shadow-lg transition active:scale-95" title="Simpan mesyuarat ini ke Arkib & kosongkan rakaman untuk mesyuarat akan datang">
+                                <i data-lucide="archive" class="w-4 h-4"></i>
+                                <span>Arkib &amp; Mula Mesyuarat Baharu</span>
+                            </button>
+                            <button onclick="generateAllMinutesAndDecisions()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-ppd-gold hover:bg-amber-400 text-ppd-navy text-xs sm:text-sm font-extrabold shadow-lg transition active:scale-95">
+                                <i data-lucide="wand-2" class="w-4 h-4"></i>
+                                <span>Jana Keputusan &amp; Draf Minit Sekaligus</span>
                             </button>
                         </div>
                     </div>
@@ -1126,7 +1078,7 @@
                                 <h3 class="text-base sm:text-lg font-extrabold text-ppd-navy">Keputusan Mesyuarat Semasa &amp; Hantar ke Maklum Balas</h3>
                                 <span id="decisionCountBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">0 Keputusan</span>
                             </div>
-                            <p class="text-xs text-slate-500 mt-1">Klik <strong>Jana Keputusan Automatik</strong> untuk mengekstrak keputusan daripada Langkah 1 &amp; bahan unit, kemudian edar ke WhatsApp, Word, atau pindahkan ke Menu 2.</p>
+                            <p class="text-xs text-slate-500 mt-1">Secara lalai, butang hijau hanya menarik <strong>catatan bertanda ★ Keputusan / kata kunci tindakan</strong> daripada Langkah 1 sahaja supaya catatan tidak berkenaan tidak masuk.</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button onclick="extractDecisionsFromMeeting(true)" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
@@ -1138,6 +1090,19 @@
                                 Tambah Baris
                             </button>
                         </div>
+                    </div>
+
+                    <!-- Kawalan Sumber Tapisan Keputusan -->
+                    <div class="flex flex-wrap items-center gap-4 px-4 py-3 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs font-semibold text-emerald-950">
+                        <span class="font-extrabold text-emerald-800 uppercase text-[11px]">Pilihan Sumber Tambahan:</span>
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                            <input id="chkIncludePendingFeedback" type="checkbox" class="w-4 h-4 rounded accent-emerald-600">
+                            <span>Sertakan Maklum Balas lalu yang belum selesai (Menu 2)</span>
+                        </label>
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                            <input id="chkIncludeUnitSlides" type="checkbox" class="w-4 h-4 rounded accent-emerald-600">
+                            <span>Sertakan cadangan daripada Slaid Unit (Menu 4)</span>
+                        </label>
                     </div>
 
                     <div class="overflow-x-auto border border-slate-200 rounded-2xl">
@@ -1222,6 +1187,25 @@
                     </div>
 
                     <textarea id="recDraftMinutesEditor" rows="18" oninput="updateRecorderMeta()" class="w-full px-4 py-3 rounded-2xl border border-slate-300 text-sm leading-relaxed font-sans focus:ring-2 focus:ring-ppd-navy outline-none" placeholder="Klik butang 'Jana Draf Minit Rasmi' di atas — seluruh draf minit lengkap (Memo + Kehadiran + Agenda 1-5 + Rakaman Suara + Keputusan Semasa) akan terus terpapar di sini..."></textarea>
+                </div>
+
+                <!-- ==================== ARKIB MESYUARAT TERDAHULU (ASING MENGIKUT BILANGAN) ==================== -->
+                <div id="meetingArchiveSectionCard" class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div>
+                            <div class="flex items-center flex-wrap gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-white text-[11px] font-extrabold uppercase">Rekod Berasingan</span>
+                                <h3 class="text-base sm:text-lg font-extrabold text-ppd-navy">Arkib Mesyuarat Terdahulu (Tersimpan di Google Drive)</h3>
+                                <span id="archiveCountBadge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-extrabold">0 Arkib</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1">Setiap mesyuarat yang telah ditutup melalui <strong>Arkib &amp; Mula Mesyuarat Baharu</strong> diasingkan di sini supaya tidak bercampur dengan rakaman baharu.</p>
+                        </div>
+                        <button onclick="openNewMeetingModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">
+                            <i data-lucide="archive" class="w-4 h-4"></i>
+                            Tutup &amp; Arkib Mesyuarat Ini
+                        </button>
+                    </div>
+                    <div id="meetingArchiveList" class="space-y-3"></div>
                 </div>
             </section>
 
@@ -1373,62 +1357,62 @@
     <!-- ==================== MODAL TAMBAH PERKARA MAKLUM BALAS ==================== -->
     <div id="feedbackModal" class="fixed inset-0 z-[90] bg-slate-900/60 hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+    <!-- ==================== MODAL ARKIB & MULA MESYUARAT BAHARU ==================== -->
+    <div id="newMeetingModal" class="fixed inset-0 z-[108] bg-slate-900/60 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="text-lg font-extrabold text-ppd-navy">Tambah Perkara Maklum Balas Minit</h3>
-                <button onclick="closeFeedbackModal()" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">
+                <div class="flex items-center gap-2.5">
+                    <div class="p-2 rounded-xl bg-emerald-100 text-emerald-700">
+                        <i data-lucide="archive" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-ppd-navy">Arkib &amp; Mula Mesyuarat Baharu</h3>
+                        <p class="text-[11px] text-slate-500">Asingkan rekod mesyuarat ini supaya tidak bercampur dengan mesyuarat akan datang</p>
+                    </div>
+                </div>
+                <button onclick="closeNewMeetingModal()" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <div class="space-y-3">
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">No. Rujukan Minit *</label>
-                        <input id="fbModalRef" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-ppd-navy">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">Unit Bertanggungjawab</label>
-                        <select id="fbModalUnit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:ring-2 focus:ring-ppd-navy">
-                            <option value="SISC+">SISC+</option>
-                            <option value="Unit Pemulihan Khas">Unit Pemulihan Khas</option>
-                            <option value="Unit Pendidikan Khas">Unit Pendidikan Khas</option>
-                            <option value="Unit Pendidikan Islam">Unit Pendidikan Islam</option>
-                            <option value="USTP">USTP</option>
-                            <option value="Lain-Lain">Lain-Lain</option>
-                            <option value="Semua Unit">Semua Unit</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Perkara / Keputusan Mesyuarat Lalu *</label>
-                    <textarea id="fbModalMatter" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-ppd-navy"></textarea>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">Maklum Balas Awal (Pilihan)</label>
-                    <textarea id="fbModalResponse" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-ppd-navy"></textarea>
-                </div>
-            </div>
-            <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-                <button onclick="closeFeedbackModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
-                <button onclick="saveNewFeedbackItem()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Tambah Perkara</button>
-            </div>
-        </div>
-    </div>
 
-    <!-- ==================== MODAL PENGESAHAN ==================== -->
-    <div id="confirmModal" class="fixed inset-0 z-[105] bg-slate-900/60 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div class="flex items-start gap-3">
-                <div class="p-2.5 rounded-2xl bg-amber-100 text-amber-700 shrink-0">
-                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+            <div class="space-y-3 text-xs sm:text-sm">
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+                    Mesyuarat semasa yang akan diarkibkan: <strong id="nmCurrentTitleLabel" class="text-ppd-navy"></strong>
                 </div>
+
                 <div>
-                    <h3 id="confirmModalTitle" class="text-base font-extrabold text-ppd-navy">Pengesahan Tindakan</h3>
-                    <p id="confirmModalMessage" class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed"></p>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Tajuk Mesyuarat Seterusnya *</label>
+                    <input id="nmNextTitleInput" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold outline-none focus:ring-2 focus:ring-ppd-navy" placeholder="cth: Mesyuarat Sektor Pembelajaran Bil. 1/2027">
+                </div>
+
+                <div class="space-y-2 p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs font-semibold text-emerald-950">
+                    <p class="font-extrabold text-emerald-800 uppercase text-[11px] mb-1">Tindakan Automatik Semasa Membuka Sesi Baharu:</p>
+                    <label class="flex items-start gap-2 cursor-pointer">
+                        <input id="nmOptArchive" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-emerald-600">
+                        <span>Simpan salinan penuh (Log Rakaman, Keputusan &amp; Draf Minit) ke <strong>Arkib Mesyuarat Terdahulu</strong>.</span>
+                    </label>
+                    <label class="flex items-start gap-2 cursor-pointer">
+                        <input id="nmOptCarryMinutes" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-emerald-600">
+                        <span>Jadikan Draf Minit mesyuarat ini sebagai <strong>Minit Lalu (Menu 1 &amp; 3)</strong> untuk pengesahan akan datang.</span>
+                    </label>
+                    <label class="flex items-start gap-2 cursor-pointer">
+                        <input id="nmOptCarryFeedback" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-emerald-600">
+                        <span>Pindahkan Keputusan Semasa ke <strong>Maklum Balas Minit (Menu 2)</strong> untuk dijawab oleh unit.</span>
+                    </label>
+                    <label class="flex items-start gap-2 cursor-pointer">
+                        <input id="nmOptClearRecorder" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-emerald-600">
+                        <span><strong>Kosongkan</strong> Log Rakaman, Jadual Keputusan &amp; Draf Minit supaya rakaman baharu bersih 100%.</span>
+                    </label>
+                    <label class="flex items-start gap-2 cursor-pointer">
+                        <input id="nmOptResetAttendance" type="checkbox" class="mt-0.5 w-4 h-4 accent-emerald-600">
+                        <span>Tetapkan semula status Kehadiran pegawai sektor kepada <em>Belum Ditanda</em>.</span>
+                    </label>
                 </div>
             </div>
+
             <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
-                <button id="confirmModalOkBtn" class="px-5 py-2 rounded-xl bg-ppd-navy hover:bg-slate-800 text-white text-xs font-extrabold">Teruskan</button>
+                <button onclick="closeNewMeetingModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+                <button onclick="executeArchiveAndStartNewMeeting()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm">Arkib &amp; Mula Sesi Baharu</button>
             </div>
         </div>
     </div>
@@ -1699,6 +1683,7 @@
                         status: 'Belum Mula'
                     }
                 ],
+                meetingArchives: [],
                 attendees: JSON.parse(JSON.stringify(OFFICIAL_SECTOR_OFFICERS))
             };
         }
@@ -1866,6 +1851,7 @@
                 merged.minutesRecorder.transcriptEntries = [];
             }
             merged.currentDecisions = Array.isArray(raw.currentDecisions) ? raw.currentDecisions : def.currentDecisions;
+            merged.meetingArchives = Array.isArray(raw.meetingArchives) ? raw.meetingArchives : [];
             merged.attendees = (Array.isArray(raw.attendees) && raw.attendees.length) ? raw.attendees : def.attendees;
             return merged;
         }
@@ -3529,10 +3515,20 @@
                 agenda: document.getElementById('recAgendaSelect').value,
                 speaker: document.getElementById('recSpeakerSelect').value,
                 source: source || 'Manual',
+                isDecision: source === 'Keputusan',
                 text: clean
             });
             renderRecorderSection();
             saveState();
+        }
+
+        function toggleTranscriptDecisionFlag(id) {
+            const entry = (appState.minutesRecorder.transcriptEntries || []).find(function (e) { return e.id === id; });
+            if (!entry) return;
+            entry.isDecision = !entry.isDecision;
+            renderRecorderSection();
+            saveState();
+            showToast(entry.isDecision ? 'Ditanda sebagai Keputusan Mesyuarat (★).' : 'Tanda Keputusan dibuang.', 'info');
         }
 
         function addManualTranscriptNote() {
@@ -3651,21 +3647,29 @@
                 listEl.innerHTML = '<div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500">Belum ada rakaman atau catatan. Klik <strong>Mula Rakam &amp; Transkrip</strong> di atas atau taip catatan pantas.</div>';
             } else {
                 listEl.innerHTML = entries.map(function (item) {
-                    return '<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-3">' +
-                        '<div class="space-y-1 min-w-0">' +
+                    const isDec = Boolean(item.isDecision || item.source === 'Keputusan');
+                    const cardCls = isDec ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50 border-slate-200';
+                    const starBtnCls = isDec
+                        ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                        : 'bg-white border border-slate-300 text-slate-600 hover:bg-amber-50 hover:text-amber-800';
+                    const starLabel = isDec ? '★ Keputusan' : '☆ Tanda Keputusan';
+                    return '<div class="p-3 rounded-2xl border flex items-start justify-between gap-3 ' + cardCls + '">' +
+                        '<div class="space-y-1 min-w-0 flex-1">' +
                             '<div class="flex flex-wrap items-center gap-1.5 text-[10px] font-extrabold">' +
                                 '<span class="px-2 py-0.5 rounded-full bg-ppd-navy text-white">' + escapeHtml(item.time) + '</span>' +
                                 '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">' + escapeHtml(item.agenda) + '</span>' +
                                 '<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900">' + escapeHtml(item.speaker) + '</span>' +
+                                '<button onclick="toggleTranscriptDecisionFlag(\'' + item.id + '\')" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold transition ' + starBtnCls + '" title="Klik untuk tanda atau buang sebagai Keputusan">' + starLabel + '</button>' +
                             '</div>' +
                             '<p class="text-xs sm:text-sm text-slate-800 leading-relaxed">' + escapeHtml(item.text) + '</p>' +
                         '</div>' +
-                        '<button onclick="deleteTranscriptEntry(\'' + item.id + '\')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 shrink-0" title="Padam"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>' +
+                        '<button onclick="deleteTranscriptEntry(\'' + item.id + '\')" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 shrink-0" title="Padam catatan tidak berkenaan"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>' +
                     '</div>';
                 }).join('');
             }
 
             renderDecisionsTable();
+            renderMeetingArchives();
             refreshIcons();
         }
 
@@ -3741,10 +3745,18 @@
             const extracted = [];
             const seen = {};
             const keywords = /(tindakan|minta|diminta|perlu|hantar|selaras|cadangan|setuju|dipersetujui|keputusan|pastikan|sebelum|selesai|laksana|bengkel|laporan)/i;
+            const noiseWords = /^(percubaan|testing|test|cubaan|hello|halo|ok|baiklah)\b/i;
+
+            const includePendingFb = Boolean(document.getElementById('chkIncludePendingFeedback') && document.getElementById('chkIncludePendingFeedback').checked);
+            const includeUnitSlides = Boolean(document.getElementById('chkIncludeUnitSlides') && document.getElementById('chkIncludeUnitSlides').checked);
 
             function pushUnique(ref, agenda, decisionText, actionBy, dueDate) {
-                const clean = String(decisionText || '').replace(/^\[KEPUTUSAN\]\s*/i, '').replace(/^[•\-\*]\s*/, '').trim();
-                if (!clean || clean.length < 10) return;
+                const clean = String(decisionText || '')
+                    .replace(/^\[KEPUTUSAN\]\s*/i, '')
+                    .replace(/^[•\-\*]\s*/, '')
+                    .replace(/^(Tindakan susulan:\s*)+/i, '')
+                    .trim();
+                if (!clean || clean.length < 12) return;
                 const key = clean.toLowerCase().slice(0, 60);
                 if (seen[key]) return;
                 seen[key] = true;
@@ -3759,110 +3771,251 @@
                 });
             }
 
-            // 1. Daripada Log Rakaman Suara & Catatan Pantas
-            (appState.minutesRecorder.transcriptEntries || []).forEach(function (tr) {
-                if (tr.source === 'Keputusan' || keywords.test(tr.text)) {
+            // 1. Daripada Log Rakaman Suara & Catatan Pantas (utamakan entri bertanda ★ Keputusan)
+            const entries = appState.minutesRecorder.transcriptEntries || [];
+            const flaggedEntries = entries.filter(function (tr) { return tr.isDecision || tr.source === 'Keputusan'; });
+
+            if (flaggedEntries.length) {
+                flaggedEntries.forEach(function (tr) {
                     pushUnique('4.' + (extracted.length + 1), tr.agenda, tr.text, detectUnitFromText(tr.text, tr.speaker), '2 Minggu Selepas Mesyuarat');
-                }
-            });
+                });
+            } else {
+                entries.forEach(function (tr) {
+                    const txt = String(tr.text || '').trim();
+                    if (txt.length >= 20 && !noiseWords.test(txt) && keywords.test(txt)) {
+                        pushUnique('4.' + (extracted.length + 1), tr.agenda, txt, detectUnitFromText(txt, tr.speaker), '2 Minggu Selepas Mesyuarat');
+                    }
+                });
+            }
 
-            // 2. Daripada Maklum Balas Lalu yang belum selesai
-            (appState.feedbacks || []).forEach(function (fb) {
-                if (fb.status !== 'Selesai') {
-                    pushUnique(fb.ref || ('3.' + (extracted.length + 1)), 'Agenda 3: Maklum Balas', 'Tindakan susulan: ' + fb.matter, fb.unit || 'Semua Unit', 'Sebelum Mesyuarat Bil. Seterusnya');
-                }
-            });
+            // 2. Pilihan: Maklum Balas Lalu yang belum selesai (hanya jika kotak pilihan ditanda)
+            if (includePendingFb) {
+                (appState.feedbacks || []).forEach(function (fb) {
+                    if (fb.status !== 'Selesai') {
+                        const cleanMatter = String(fb.matter || '').replace(/^(Tindakan susulan:\s*)+/i, '').trim();
+                        pushUnique(fb.ref || ('3.' + (extracted.length + 1)), 'Agenda 3: Maklum Balas', 'Tindakan susulan: ' + cleanMatter, fb.unit || 'Semua Unit', 'Sebelum Mesyuarat Bil. Seterusnya');
+                    }
+                });
+            }
 
-            // 3. Daripada cadangan / keperluan 5 Unit & Lain-Lain
-            UNIT_META.forEach(function (u) {
-                const uData = appState.units[u.id];
-                if (u.id === 'lain' && !isUnitReady(uData)) return;
-                (uData.slides || []).forEach(function (s) {
-                    (s.points || '').split('\n').forEach(function (line) {
-                        if (/(cadangan|fokus|keperluan|tindakan|bengkel|program)/i.test(line)) {
-                            pushUnique('4.' + (extracted.length + 1), 'Agenda 4: ' + u.name, line, u.name, 'Mengikut Jadual Unit');
-                        }
+            // 3. Pilihan: Cadangan / keperluan Slaid 5 Unit & Lain-Lain (hanya jika kotak pilihan ditanda)
+            if (includeUnitSlides) {
+                UNIT_META.forEach(function (u) {
+                    const uData = appState.units[u.id];
+                    if (u.id === 'lain' && !isUnitReady(uData)) return;
+                    (uData.slides || []).forEach(function (s) {
+                        (s.points || '').split('\n').forEach(function (line) {
+                            if (/(cadangan|fokus|keperluan|tindakan|bengkel|program)/i.test(line)) {
+                                pushUnique('4.' + (extracted.length + 1), 'Agenda 4: ' + u.name, line, u.name, 'Mengikut Jadual Unit');
+                            }
+                        });
                     });
                 });
-            });
+            }
 
             if (extracted.length) {
                 appState.currentDecisions = extracted;
                 renderDecisionsTable();
                 saveState();
                 if (notify) {
-                    showToast(extracted.length + ' keputusan mesyuarat berjaya dijana secara automatik!', 'success');
+                    showToast(extracted.length + ' keputusan mesyuarat berjaya ditapis & dijana!', 'success');
                     scrollToRecorderSection('decisionsSectionCard');
                 }
             } else if (notify) {
-                showToast('Tiada kata kunci tindakan dijumpai dalam log. Sila tambah baris secara manual atau rekodkan catatan.', 'warning');
+                showToast('Tiada catatan keputusan ditemui. Klik "☆ Tanda Keputusan" pada log di Langkah 1 atau klik Tambah Baris.', 'warning');
             }
         }
 
-        function copyDecisionsForWhatsApp() {
-            const m = appState.memo;
-            const list = appState.currentDecisions || [];
-            if (!list.length) {
-                showToast('Tiada keputusan untuk disalin. Klik Jana Keputusan Automatik dahulu.', 'warning');
+        /* ============================================================================
+         * 12B. ARKIB & MULA MESYUARAT BAHARU (ASINGKAN SETIAP BILANGAN MESYUARAT)
+         * ============================================================================ */
+        function suggestNextMeetingTitle(currentTitle) {
+            const title = String(currentTitle || 'Mesyuarat Sektor Pembelajaran Bil. 1/2026');
+            const match = title.match(/(Bil\.?\s*)(\d+)(\s*\/\s*)(\d{4})/i);
+            if (match) {
+                const nextBil = parseInt(match[2], 10) + 1;
+                return title.replace(match[0], match[1] + nextBil + match[3] + match[4]);
+            }
+            return title + ' (Sesi Baharu)';
+        }
+
+        function openNewMeetingModal() {
+            if (isRecordingMeeting) {
+                stopMeetingRecording();
+            }
+            document.getElementById('nmCurrentTitleLabel').textContent = (appState.memo.title || 'Mesyuarat Semasa') + ' (' + (appState.memo.date || '-') + ')';
+            document.getElementById('nmNextTitleInput').value = suggestNextMeetingTitle(appState.memo.title);
+            const modal = document.getElementById('newMeetingModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        function closeNewMeetingModal() {
+            const modal = document.getElementById('newMeetingModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function executeArchiveAndStartNewMeeting() {
+            const nextTitle = (document.getElementById('nmNextTitleInput').value || '').trim();
+            if (!nextTitle) {
+                showToast('Sila masukkan Tajuk Mesyuarat Seterusnya.', 'warning');
                 return;
             }
-            const lines = [
-                '*RUMUSAN KEPUTUSAN & TINDAKAN MESYUARAT*',
-                '*' + m.title + '*',
-                'Tarikh: ' + m.day + ', ' + m.date,
-                'Tempat: ' + m.venue,
-                '----------------------------------------'
-            ];
-            list.forEach(function (d, i) {
-                lines.push((i + 1) + '. [' + d.actionBy + '] ' + d.decision + ' _(Tarikh Akhir: ' + (d.dueDate || '-') + ')_');
-            });
-            lines.push('----------------------------------------');
-            lines.push('Mohon semua unit mengemas kini respon dalam Dashboard Sektor Pembelajaran PPD Bentong. Terima kasih.');
 
-            navigator.clipboard.writeText(lines.join('\n'))
-                .then(function () { showToast('Hebahan WhatsApp berjaya disalin! Terus Paste ke grup WhatsApp.', 'success'); })
-                .catch(function () { showToast('Gagal menyalin secara automatik. Sila salin secara manual.', 'warning'); });
+            const doArchive = document.getElementById('nmOptArchive').checked;
+            const doCarryMinutes = document.getElementById('nmOptCarryMinutes').checked;
+            const doCarryFeedback = document.getElementById('nmOptCarryFeedback').checked;
+            const doClearRecorder = document.getElementById('nmOptClearRecorder').checked;
+            const doResetAttendance = document.getElementById('nmOptResetAttendance').checked;
+
+            // Pastikan draf minit dijana jika masih kosong sebelum diarkibkan
+            if ((doArchive || doCarryMinutes) && !(appState.minutesRecorder.draftText || '').trim()) {
+                generateOfficialDraftMinutes(false);
+            }
+
+            const prevTitle = appState.memo.title || 'Mesyuarat Sektor Pembelajaran';
+            const prevDate = appState.memo.date || '';
+
+            // 1. Simpan salinan penuh ke Arkib Mesyuarat Terdahulu
+            if (doArchive) {
+                if (!Array.isArray(appState.meetingArchives)) appState.meetingArchives = [];
+                appState.meetingArchives.unshift({
+                    id: 'arc-' + Date.now(),
+                    archivedAt: new Date().toLocaleString('ms-MY'),
+                    title: prevTitle,
+                    date: prevDate,
+                    venue: appState.memo.venue || '',
+                    secretaryName: appState.minutesRecorder.secretaryName || '',
+                    audioDriveUrl: appState.minutesRecorder.audioDriveUrl || '',
+                    transcriptCount: (appState.minutesRecorder.transcriptEntries || []).length,
+                    transcriptEntries: JSON.parse(JSON.stringify(appState.minutesRecorder.transcriptEntries || [])),
+                    decisions: JSON.parse(JSON.stringify(appState.currentDecisions || [])),
+                    draftText: appState.minutesRecorder.draftText || ''
+                });
+            }
+
+            // 2. Jadikan Draf Minit mesyuarat ini sebagai Minit Lalu di Menu 1 & 3
+            if (doCarryMinutes && (appState.minutesRecorder.draftText || '').trim()) {
+                appState.minutes.title = 'Minit ' + prevTitle;
+                appState.minutes.confirmNote = 'Dicadang untuk disahkan oleh ahli mesyuarat';
+                appState.minutes.content = appState.minutesRecorder.draftText;
+            }
+
+            // 3. Pindahkan Keputusan Semasa ke Maklum Balas Minit (Menu 2)
+            if (doCarryFeedback && (appState.currentDecisions || []).length) {
+                appState.feedbacks = appState.currentDecisions.map(function (d, i) {
+                    return {
+                        id: 'fb-arc-' + Date.now() + '-' + i,
+                        ref: d.ref || ('4.' + (i + 1)),
+                        matter: String(d.decision || '').replace(/^(Tindakan susulan:\s*)+/i, '').trim(),
+                        unit: d.actionBy || 'Semua Unit',
+                        response: '',
+                        status: d.status || 'Belum Mula'
+                    };
+                });
+            }
+
+            // 4. Kosongkan Log Rakaman, Keputusan Semasa, Audio & Draf Minit untuk mesyuarat baharu
+            if (doClearRecorder) {
+                appState.minutesRecorder.transcriptEntries = [];
+                appState.minutesRecorder.draftText = '';
+                appState.minutesRecorder.audioFileName = '';
+                appState.minutesRecorder.audioDriveUrl = '';
+                appState.currentDecisions = [];
+                recordedAudioBlob = null;
+                recordedAudioFileName = '';
+                const audioWrap = document.getElementById('recAudioPlayerWrap');
+                if (audioWrap) audioWrap.classList.add('hidden');
+            }
+
+            // 5. Set semula kehadiran jika dipilih
+            if (doResetAttendance) {
+                appState.attendees.forEach(function (a) {
+                    if (a.type === 'sector') {
+                        a.status = 'Belum Ditanda';
+                        a.reason = '';
+                    }
+                });
+            }
+
+            // 6. Kemas kini tajuk mesyuarat baharu pada Memo
+            appState.memo.title = nextTitle;
+
+            closeNewMeetingModal();
+            renderAllDataViews();
+            saveState();
+            showToast('Mesyuarat lama telah diarkibkan! Sesi baharu "' + nextTitle + '" kini bersih & sedia dirakam.', 'success');
         }
 
-        function exportDecisionsWord() {
-            const m = appState.memo;
-            const secName = appState.minutesRecorder.secretaryName || 'Setiausaha Sektor Pembelajaran';
-            const rows = (appState.currentDecisions || []).map(function (d, i) {
+        function renderMeetingArchives() {
+            const list = appState.meetingArchives || [];
+            const badge = document.getElementById('archiveCountBadge');
+            const container = document.getElementById('meetingArchiveList');
+            if (badge) badge.textContent = list.length + ' Arkib';
+            if (!container) return;
+
+            if (!list.length) {
+                container.innerHTML = '<div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-xs text-slate-500">Belum ada mesyuarat diarkibkan. Selepas selesai sesuatu mesyuarat, klik <strong>Arkib &amp; Mula Mesyuarat Baharu</strong> supaya rekodnya diasingkan dengan kemas di sini.</div>';
+                return;
+            }
+
+            container.innerHTML = list.map(function (arc) {
+                const decCount = (arc.decisions || []).length;
+                return '<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">' +
+                    '<div class="space-y-1 min-w-0">' +
+                        '<div class="flex flex-wrap items-center gap-2">' +
+                            '<h4 class="text-sm font-extrabold text-ppd-navy">' + escapeHtml(arc.title) + '</h4>' +
+                            '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">' + escapeHtml(arc.date || '-') + '</span>' +
+                        '</div>' +
+                        '<p class="text-[11px] text-slate-500">Diarkib pada: ' + escapeHtml(arc.archivedAt || '-') + ' • ' + (arc.transcriptCount || 0) + ' log suara • ' + decCount + ' keputusan</p>' +
+                    '</div>' +
+                    '<div class="flex flex-wrap items-center gap-2">' +
+                        (arc.audioDriveUrl ? '<a href="' + escapeHtml(arc.audioDriveUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold hover:bg-emerald-100">Audio Drive ↗</a>' : '') +
+                        '<button onclick="downloadArchivedDecisionsWord(\'' + arc.id + '\')" class="px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">Keputusan (.DOC)</button>' +
+                        '<button onclick="downloadArchivedMinutesWord(\'' + arc.id + '\')" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">Minit (.DOC)</button>' +
+                        '<button onclick="deleteMeetingArchive(\'' + arc.id + '\')" class="p-1.5 rounded-xl text-rose-500 hover:bg-rose-50 transition" title="Padam Arkib"><i data-lucide="trash-2" class="w-4 h-4"></i></button>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+            refreshIcons();
+        }
+
+        function downloadArchivedMinutesWord(archiveId) {
+            const arc = (appState.meetingArchives || []).find(function (a) { return a.id === archiveId; });
+            if (!arc) return;
+            const body = '<div class="header-box"><h2>ARKIB MINIT MESYUARAT RASMI</h2><p><strong>' + escapeHtml(arc.title) + '</strong><br>Pejabat Pendidikan Daerah Bentong • ' + escapeHtml(arc.date) + '</p></div>' +
+                '<div style="white-space:pre-line;">' + escapeHtml(arc.draftText || 'Tiada teks minit.') + '</div>';
+            const safeTitle = String(arc.title || 'Arkib_Minit').replace(/[^a-zA-Z0-9]+/g, '_');
+            downloadWordBlob(buildSafeWordHtml('Arkib Minit - ' + arc.title, body), 'Arkib_Minit_' + safeTitle + '.doc');
+            showToast('Fail Word Arkib Minit sedang dimuat turun.', 'success');
+        }
+
+        function downloadArchivedDecisionsWord(archiveId) {
+            const arc = (appState.meetingArchives || []).find(function (a) { return a.id === archiveId; });
+            if (!arc) return;
+            const rows = (arc.decisions || []).map(function (d, i) {
                 return '<tr><td>' + (i + 1) + '</td><td>' + escapeHtml(d.ref) + '</td><td>' + escapeHtml(d.decision) + '</td><td><strong>' + escapeHtml(d.actionBy) + '</strong></td><td>' + escapeHtml(d.dueDate || '-') + '</td><td>' + escapeHtml(d.status) + '</td></tr>';
             }).join('');
-            const body = '<div class="header-box"><h2>BORANG RUMUSAN KEPUTUSAN MESYUARAT &amp; TINDAKAN</h2><p><strong>' + escapeHtml(m.title) + '</strong><br>Pejabat Pendidikan Daerah Bentong • ' + escapeHtml(m.day + ', ' + m.date) + '</p></div>' +
-                '<table><thead><tr><th>Bil</th><th>Minit</th><th>Keputusan / Arahan Tindakan</th><th>Tindakan</th><th>Tarikh Akhir</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-                '<p style="margin-top:28px;">Disediakan oleh: <strong>' + escapeHtml(secName) + '</strong><br>Disemak oleh: <strong>' + escapeHtml(m.signer) + '</strong> (Timbalan PPD Sektor Pembelajaran)</p>';
-            downloadWordBlob(buildSafeWordHtml('Keputusan Mesyuarat - ' + m.title, body), 'Keputusan_Tindakan_Mesyuarat_PPD_Bentong.doc');
-            showToast('Borang Tindakan (.DOC) sedang dimuat turun!', 'success');
+            const body = '<div class="header-box"><h2>ARKIB RUMUSAN KEPUTUSAN &amp; TINDAKAN</h2><p><strong>' + escapeHtml(arc.title) + '</strong><br>Pejabat Pendidikan Daerah Bentong • ' + escapeHtml(arc.date) + '</p></div>' +
+                '<table><thead><tr><th>Bil</th><th>Minit</th><th>Keputusan / Arahan Tindakan</th><th>Tindakan</th><th>Tarikh Akhir</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table>';
+            const safeTitle = String(arc.title || 'Arkib_Keputusan').replace(/[^a-zA-Z0-9]+/g, '_');
+            downloadWordBlob(buildSafeWordHtml('Arkib Keputusan - ' + arc.title, body), 'Arkib_Keputusan_' + safeTitle + '.doc');
+            showToast('Fail Word Arkib Keputusan sedang dimuat turun.', 'success');
         }
 
-        function pushDecisionsToNextFeedback() {
-            const list = appState.currentDecisions || [];
-            if (!list.length) {
-                showToast('Tiada keputusan untuk dihantar ke Menu 2.', 'warning');
-                return;
-            }
+        function deleteMeetingArchive(archiveId) {
             openConfirmModal(
-                'Hantar Keputusan ke Menu 2 (Maklum Balas)?',
-                'Kesemua ' + list.length + ' keputusan mesyuarat semasa akan dimasukkan ke jadual Maklum Balas Minit (Menu 2) untuk dijawab oleh setiap unit bagi mesyuarat akan datang.',
+                'Padam Rekod Arkib?',
+                'Salinan arkib mesyuarat ini akan dipadamkan daripada senarai sejarah.',
                 function () {
-                    const newItems = list.map(function (d, i) {
-                        return {
-                            id: 'fb-next-' + Date.now() + '-' + i,
-                            ref: d.ref || ('4.' + (i + 1)),
-                            matter: d.decision,
-                            unit: d.actionBy || 'Semua Unit',
-                            response: '',
-                            status: d.status || 'Belum Mula'
-                        };
-                    });
-                    appState.feedbacks = newItems;
-                    renderFeedbackTable();
-                    renderHeaderAndHub();
+                    appState.meetingArchives = (appState.meetingArchives || []).filter(function (a) { return a.id !== archiveId; });
+                    renderMeetingArchives();
                     saveState();
-                    switchTab('feedback');
-                    showToast(newItems.length + ' keputusan telah dipindahkan ke Menu 2 (Maklum Balas Minit)!', 'success');
+                    showToast('Rekod arkib telah dipadam.', 'info');
                 }
             );
         }
