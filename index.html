@@ -929,6 +929,61 @@
                         </div>
                     </div>
 
+                    <!-- Bar Lompat Pantas 3 Langkah -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-white/15">
+                        <button onclick="scrollToRecorderSection('recorderStep1Card')" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-left transition">
+                            <span class="w-7 h-7 rounded-xl bg-rose-500 text-white text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-extrabold text-white truncate">Rakam Suara &amp; Catatan</p>
+                                <p class="text-[10px] text-slate-300 truncate">Tekan Mula Rakam &amp; cakap BM</p>
+                            </div>
+                        </button>
+                        <button onclick="scrollToRecorderSection('decisionsSectionCard')" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-left transition">
+                            <span class="w-7 h-7 rounded-xl bg-emerald-500 text-white text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-extrabold text-white truncate">Keputusan &amp; Maklum Balas</p>
+                                <p class="text-[10px] text-slate-300 truncate">Jana jadual, WhatsApp &amp; Menu 2</p>
+                            </div>
+                        </button>
+                        <button onclick="scrollToRecorderSection('draftMinutesSectionCard')" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-left transition">
+                            <span class="w-7 h-7 rounded-xl bg-amber-400 text-ppd-navy text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-extrabold text-white truncate">Draf Minit Rasmi (.DOC)</p>
+                                <p class="text-[10px] text-slate-300 truncate">Isi nama penyedia &amp; muat turun</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ==================== LANGKAH 1: RAKAM SUARA & LOG CATATAN ==================== -->
+                <div id="recorderStep1Card" class="bg-white rounded-3xl p-6 border-2 border-rose-200 shadow-sm space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                        <div class="flex items-center gap-3.5">
+                            <div id="recMicIconBox" class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="mic" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center flex-wrap gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[11px] font-extrabold uppercase">Langkah 1</span>
+                                    <h3 class="text-base sm:text-lg font-extrabold text-ppd-navy">Rakam Suara &amp; Transkrip Langsung (Bahasa Melayu)</h3>
+                                    <span id="recStateBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Sedia Merakam</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">Klik butang merah di kanan untuk mula merakam — rakaman kekal aktif walaupun anda menukar menu atau membentang slaid.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center flex-wrap gap-2.5">
+                            <div class="px-3.5 py-2 rounded-2xl bg-slate-100 border border-slate-200 font-mono text-sm font-extrabold text-ppd-navy flex items-center gap-2">
+                                <i data-lucide="clock" class="w-4 h-4 text-rose-600"></i>
+                                <span id="recTimerDisplay">00:00:00</span>
+                            </div>
+                            <button id="recToggleBtn" onclick="toggleMeetingRecording()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-extrabold shadow-md transition active:scale-95">
+                                <i data-lucide="circle-dot" class="w-4 h-4"></i>
+                                <span>Mula Rakam &amp; Transkrip</span>
+                            </button>
+                        </div>
+                    </div>
+
                     <!-- Pilihan Agenda, Pembicara & Bahasa -->
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
@@ -1357,6 +1412,66 @@
     <!-- ==================== MODAL TAMBAH PERKARA MAKLUM BALAS ==================== -->
     <div id="feedbackModal" class="fixed inset-0 z-[90] bg-slate-900/60 hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-lg font-extrabold text-ppd-navy">Tambah Perkara Maklum Balas Minit</h3>
+                <button onclick="closeFeedbackModal()" class="p-1.5 rounded-xl hover:bg-slate-100 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">No. Rujukan Minit *</label>
+                        <input id="fbModalRef" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-ppd-navy" placeholder="cth: 3.6">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 mb-1">Unit Bertanggungjawab</label>
+                        <select id="fbModalUnit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:ring-2 focus:ring-ppd-navy">
+                            <option value="SISC+">SISC+</option>
+                            <option value="Unit Pemulihan Khas">Unit Pemulihan Khas</option>
+                            <option value="Unit Pendidikan Khas">Unit Pendidikan Khas</option>
+                            <option value="Unit Pendidikan Islam">Unit Pendidikan Islam</option>
+                            <option value="USTP">USTP</option>
+                            <option value="Lain-Lain">Lain-Lain</option>
+                            <option value="Semua Unit">Semua Unit</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Perkara / Keputusan Mesyuarat Lalu *</label>
+                    <textarea id="fbModalMatter" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-ppd-navy"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-600 mb-1">Maklum Balas Awal (Pilihan)</label>
+                    <textarea id="fbModalResponse" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-ppd-navy"></textarea>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                <button onclick="closeFeedbackModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+                <button onclick="saveNewFeedbackItem()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Tambah Perkara</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PENGESAHAN TINDAKAN ==================== -->
+    <div id="confirmModal" class="fixed inset-0 z-[115] bg-slate-900/60 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-start gap-3">
+                <div class="p-2.5 rounded-2xl bg-amber-100 text-amber-700 shrink-0">
+                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                </div>
+                <div class="space-y-1">
+                    <h3 id="confirmModalTitle" class="text-base font-extrabold text-ppd-navy">Pengesahan Tindakan</h3>
+                    <p id="confirmModalMessage" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Batal</button>
+                <button id="confirmModalOkBtn" class="px-5 py-2 rounded-xl bg-ppd-navy hover:bg-slate-800 text-white text-xs font-extrabold">Teruskan</button>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== MODAL ARKIB & MULA MESYUARAT BAHARU ==================== -->
     <div id="newMeetingModal" class="fixed inset-0 z-[108] bg-slate-900/60 hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
@@ -3826,6 +3941,108 @@
             }
         }
 
+        function copyTextSafely(text, successMsg) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (ok) {
+                    showToast(successMsg, 'success');
+                    return;
+                }
+            } catch (e) {}
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(function () { showToast(successMsg, 'success'); })
+                    .catch(function () { showToast('Gagal menyalin secara automatik.', 'warning'); });
+            } else {
+                showToast('Gagal menyalin secara automatik.', 'warning');
+            }
+        }
+
+        function copyDecisionsForWhatsApp() {
+            const list = appState.currentDecisions || [];
+            if (!list.length) {
+                showToast('Tiada keputusan untuk disalin. Klik Jana Keputusan Automatik dahulu.', 'warning');
+                return;
+            }
+            const m = appState.memo;
+            const lines = [];
+            lines.push('*RUMUSAN KEPUTUSAN & TINDAKAN MESYUARAT*');
+            lines.push('*' + (m.title || 'Mesyuarat Sektor Pembelajaran') + '*');
+            lines.push('Tarikh: ' + m.day + ', ' + m.date);
+            lines.push('Tempat: ' + m.venue);
+            lines.push('────────────────────────────');
+            list.forEach(function (d, i) {
+                lines.push((i + 1) + '. *[' + (d.actionBy || 'Semua Unit') + ']* ' + (d.decision || '-'));
+                lines.push('   ↳ Minit: ' + (d.ref || '-') + ' | Tarikh Akhir: ' + (d.dueDate || '-'));
+            });
+            lines.push('────────────────────────────');
+            lines.push('_Dijana melalui Dashboard Sektor Pembelajaran PPD Bentong_');
+            copyTextSafely(lines.join('\n'), 'Hebahan WhatsApp berjaya disalin! Terus Paste di grup WhatsApp.');
+        }
+
+        function exportDecisionsWord() {
+            const list = appState.currentDecisions || [];
+            if (!list.length) {
+                showToast('Tiada keputusan untuk dieksport.', 'warning');
+                return;
+            }
+            const m = appState.memo;
+            const rec = appState.minutesRecorder;
+            const rows = list.map(function (d, i) {
+                return '<tr><td>' + (i + 1) + '</td><td><strong>' + escapeHtml(d.ref || '-') + '</strong></td><td>' + escapeHtml(d.decision || '-') + '</td><td><strong>' + escapeHtml(d.actionBy || '-') + '</strong></td><td>' + escapeHtml(d.dueDate || '-') + '</td><td>' + escapeHtml(d.status || 'Belum Mula') + '</td></tr>';
+            }).join('');
+            const body = '<div class="header-box"><h2>BORANG RUMUSAN KEPUTUSAN MESYUARAT &amp; TINDAKAN</h2><p><strong>' + escapeHtml(m.title) + '</strong><br>Pejabat Pendidikan Daerah Bentong • ' + escapeHtml(m.day + ', ' + m.date) + '</p></div>' +
+                '<table><thead><tr><th>Bil</th><th>Minit</th><th>Keputusan / Arahan Tindakan</th><th>Tindakan (Unit / Pegawai)</th><th>Tarikh Akhir</th><th>Status</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+                '<br><table style="border:none;"><tr><td style="border:none;width:50%;">Disediakan oleh,<br><br><br><strong>' + escapeHtml((rec.secretaryName || 'Setiausaha Sektor Pembelajaran').toUpperCase()) + '</strong><br>Setiausaha Mesyuarat</td><td style="border:none;width:50%;">Disemak oleh,<br><br><br><strong>' + escapeHtml((m.signer || 'TIMBALAN PPD PEMBELAJARAN').toUpperCase()) + '</strong><br>Timbalan PPD (Sektor Pembelajaran)</td></tr></table>';
+            downloadWordBlob(buildSafeWordHtml('Keputusan & Tindakan - ' + m.title, body), 'Borang_Keputusan_Tindakan_PPD_Bentong.doc');
+            showToast('Borang Tindakan (.DOC) sedang dimuat turun!', 'success');
+        }
+
+        function pushDecisionsToNextFeedback() {
+            const list = appState.currentDecisions || [];
+            if (!list.length) {
+                showToast('Tiada keputusan untuk dihantar ke Menu 2.', 'warning');
+                return;
+            }
+            openConfirmModal(
+                'Hantar ke Maklum Balas (Menu 2)?',
+                'Sebanyak ' + list.length + ' keputusan mesyuarat ini akan dimasukkan ke jadual Maklum Balas Minit (Menu 2) untuk dijawab oleh pegawai unit bagi mesyuarat akan datang.',
+                function () {
+                    const existingMatters = {};
+                    (appState.feedbacks || []).forEach(function (f) {
+                        existingMatters[String(f.matter || '').toLowerCase().trim()] = true;
+                    });
+                    let added = 0;
+                    list.forEach(function (d, i) {
+                        const cleanDec = String(d.decision || '').replace(/^(Tindakan susulan:\s*)+/i, '').trim();
+                        if (!cleanDec) return;
+                        if (existingMatters[cleanDec.toLowerCase()]) return;
+                        appState.feedbacks.push({
+                            id: 'fb-from-dec-' + Date.now() + '-' + i,
+                            ref: d.ref || ('4.' + (i + 1)),
+                            matter: cleanDec,
+                            unit: d.actionBy || 'Semua Unit',
+                            response: '',
+                            status: d.status || 'Belum Mula'
+                        });
+                        added++;
+                    });
+                    renderFeedbackTable();
+                    renderHeaderAndHub();
+                    saveState();
+                    switchTab('feedback');
+                    showToast(added + ' keputusan berjaya dihantar ke Maklum Balas Minit (Menu 2)!', 'success');
+                }
+            );
+        }
+
         /* ============================================================================
          * 12B. ARKIB & MULA MESYUARAT BAHARU (ASINGKAN SETIAP BILANGAN MESYUARAT)
          * ============================================================================ */
@@ -4184,9 +4401,7 @@
                 showToast('Sila klik Jana Draf Minit Rasmi dahulu.', 'warning');
                 return;
             }
-            navigator.clipboard.writeText(text)
-                .then(function () { showToast('Teks Draf Minit berjaya disalin!', 'success'); })
-                .catch(function () { showToast('Gagal menyalin secara automatik.', 'warning'); });
+            copyTextSafely(text, 'Teks Draf Minit berjaya disalin!');
         }
 
         function exportDraftMinutesWord() {
