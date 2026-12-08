@@ -2,7 +2,15 @@
 <html lang="ms">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#0f294a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SPB Bentong">
+    <link id="pwaAppIconLink" rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1sc4P8Nnx-A5D2SRq4iNbakvk4O4WGF3a&sz=w192">
+    <link id="pwaAppleIconLink" rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1sc4P8Nnx-A5D2SRq4iNbakvk4O4WGF3a&sz=w192">
+    <link id="pwaManifestLink" rel="manifest" href="">
     <title>Dashboard Pengurusan Bahan &amp; Pembentangan Mesyuarat • Sektor Pembelajaran PPD Bentong</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -71,6 +79,11 @@
 
                 <button onclick="manualSyncFromCloud()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition" title="Segerak Data Google Drive">
                     <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                </button>
+
+                <button id="btnInstallPwaHeader" onclick="triggerPwaInstall()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-ppd-navy text-xs font-extrabold shadow transition" title="Pasang Terus Sebagai Aplikasi di Skrin Utama Telefon">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                    <span>Pasang App</span>
                 </button>
 
                 <button id="btnAdminModeToggle" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs font-bold shadow transition" title="Kawalan Pentadbir / Setiausaha">
@@ -189,6 +202,28 @@
                                 <span>Arkib Mesyuarat</span>
                             </button>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Kad Pintas Pasang Aplikasi di Telefon (PWA) -->
+                <div id="pwaInstallBannerCard" class="bg-emerald-50 border border-emerald-200 rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow">
+                            <i data-lucide="smartphone" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="text-sm font-extrabold text-emerald-950">Pasang Terus di Skrin Utama Telefon (Android &amp; iPhone)</h3>
+                            <p class="text-xs text-emerald-800 mt-0.5">Jadikan dashboard ini seperti aplikasi rasmi di telefon anda tanpa perlu mencari pautan WhatsApp lagi.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="triggerPwaInstall()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow transition">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Pasang Sekarang</span>
+                        </button>
+                        <button onclick="dismissPwaBanner()" class="p-2 rounded-xl text-emerald-700 hover:bg-emerald-100" title="Tutup">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
                     </div>
                 </div>
 
@@ -550,7 +585,7 @@
             <section id="tab-attendance" class="tab-section hidden space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-ppd-gold">Perkara 6 • Rekod Kehadiran Rasmi</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-ppd-gold">Perkara 6 • Rekod Kehadiran Rasmi (Susunan Kekananan Gred)</span>
                         <h2 class="text-2xl font-extrabold text-ppd-navy">Borang Kehadiran Ahli Mesyuarat</h2>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
@@ -591,7 +626,10 @@
 
                 <!-- Bahagian A: 14 Pegawai Sektor -->
                 <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-                    <h3 class="text-sm font-extrabold text-ppd-navy uppercase">Bahagian A: Senarai Rasmi Pegawai Sektor Pembelajaran (14 Pegawai)</h3>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-sm font-extrabold text-ppd-navy uppercase">Bahagian A: Senarai Rasmi Pegawai Sektor Pembelajaran (Susunan Kekananan Gred)</h3>
+                        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold">No. 1 Pengerusi (Timbalan PPD) • Diikuti DG14 → DG12 → DG10</span>
+                    </div>
                     <div class="overflow-x-auto border border-slate-200 rounded-2xl">
                         <table class="w-full text-left border-collapse text-xs sm:text-sm">
                             <thead>
@@ -975,6 +1013,66 @@
         </main>
     </div>
 
+    <!-- ==================== OVERLAY PEMBENTANGAN SKRIN PENUH ==================== -->
+    <div id="presentationOverlay" class="fixed inset-0 z-50 hidden flex-col bg-slate-950 text-white">
+        <div class="px-6 py-4 bg-ppd-navy border-b border-white/10 flex items-center justify-between gap-4">
+            <div class="min-w-0">
+                <p id="presHeaderKicker" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Pembentangan Rasmi</p>
+                <h3 id="presHeaderTitle" class="text-base sm:text-lg font-extrabold truncate">Tajuk Pembentangan</h3>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="presTimerDisplay" class="px-3 py-1 rounded-xl bg-white/10 font-mono text-xs font-bold text-amber-200">00:00</span>
+                <button onclick="togglePresNotes()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Nota Pembentang</button>
+                <button onclick="closePresentation()" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-extrabold">Tutup (ESC)</button>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+            <div class="flex-1 p-8 sm:p-14 flex flex-col justify-center overflow-y-auto bg-gradient-to-br from-slate-900 via-[#0f294a] to-slate-950">
+                <div class="max-w-4xl mx-auto w-full space-y-6">
+                    <span id="presSlideKicker" class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-extrabold uppercase"></span>
+                    <h2 id="presSlideTitle" class="text-2xl sm:text-4xl font-extrabold leading-tight text-white"></h2>
+                    <div id="presSlideBody" class="space-y-3 text-base sm:text-xl text-slate-200 leading-relaxed"></div>
+                </div>
+            </div>
+            <div id="presNotesPanel" class="w-full lg:w-96 bg-slate-900 border-t lg:border-t-0 lg:border-l border-white/10 p-6 overflow-y-auto space-y-3">
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Skrip / Nota Pembentang</h4>
+                <p id="presSlideNotes" class="text-xs sm:text-sm text-slate-300 whitespace-pre-wrap leading-relaxed"></p>
+            </div>
+        </div>
+        <div class="px-6 py-3.5 bg-slate-900 border-t border-white/10 flex items-center justify-between">
+            <button onclick="prevPresSlide()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">← Sebelumnya</button>
+            <span id="presSlideCounter" class="text-xs font-extrabold text-amber-300">1 / 1</span>
+            <button onclick="nextPresSlide()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-ppd-navy text-xs font-extrabold">Seterusnya →</button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL PASANG APLIKASI TELEFON (PWA) ==================== -->
+    <div id="pwaInstallGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="p-2 rounded-xl bg-emerald-100 text-emerald-700"><i data-lucide="smartphone" class="w-5 h-5"></i></span>
+                    <h3 class="text-base sm:text-lg font-extrabold text-ppd-navy">Pasang Aplikasi di Skrin Telefon</h3>
+                </div>
+                <button onclick="closePwaGuideModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Ikuti 2 langkah ringkas di bawah supaya ikon rasmi <strong>PPD Bentong</strong> muncul di skrin utama telefon anda seperti aplikasi biasa:
+            </p>
+            <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1.5 text-xs text-emerald-950">
+                <p class="font-extrabold text-emerald-900">1. Pengguna Telefon Android (Google Chrome):</p>
+                <p>Tekan ikon <strong>tiga titik (⋮)</strong> di penjuru kanan atas pelayar Chrome → pilih <strong>"Install app"</strong> atau <strong>"Add to Home screen"</strong> → tekan <strong>Install</strong>.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 space-y-1.5 text-xs text-sky-950">
+                <p class="font-extrabold text-sky-900">2. Pengguna iPhone / iPad (Safari):</p>
+                <p>Tekan ikon <strong>Share</strong> (kotak dengan anak panah ke atas di bahagian bawah Safari) → skrol dan pilih <strong>"Add to Home Screen"</strong> → tekan <strong>Add</strong>.</p>
+            </div>
+            <div class="flex justify-end pt-1">
+                <button onclick="closePwaGuideModal()" class="px-5 py-2.5 rounded-xl bg-ppd-navy hover:bg-slate-800 text-white text-xs font-extrabold">Faham &amp; Tutup</button>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== MODAL KAWALAN ADMIN (SETIAUSAHA / URUS SETIA) ==================== -->
     <div id="adminAccessModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
@@ -1220,6 +1318,54 @@
             { id: 'off-14', type: 'sector', name: 'Encik Mohamad Hafizzudin Bin Mohd Zainudin', role: 'Penolong PPD (Pemulihan Khas)', ic: '-', grade: 'DG10', status: 'Belum Ditanda', reason: '' }
         ];
 
+        /* ============================================================================
+         * 1B. PENGURUT KEKANANAN GRED (PENGERUSI TIMBALAN PPD DI NO. 1, DG14 -> DG10)
+         * ============================================================================ */
+        function parseGradeRankValue(gradeStr) {
+            const clean = String(gradeStr || '').toUpperCase().trim();
+            const m = clean.match(/(\d+)/);
+            if (!m) return 0;
+            const num = parseInt(m[1], 10);
+            if (clean.indexOf('JUSA') !== -1 || clean.indexOf('VU') !== -1) return 1000 + num;
+            return num;
+        }
+
+        function sortSectorOfficersBySeniority(list) {
+            const arr = Array.isArray(list) ? list.slice() : [];
+            const originalIndex = new Map();
+            arr.forEach(function (item, idx) {
+                originalIndex.set(item, idx);
+            });
+
+            function isTimbalanChair(o) {
+                if (!o) return false;
+                if (o.id === 'off-1') return true;
+                return /timbalan\s+ppd/i.test(String(o.role || ''));
+            }
+
+            return arr.sort(function (a, b) {
+                const aChair = isTimbalanChair(a);
+                const bChair = isTimbalanChair(b);
+                if (aChair && !bChair) return -1;
+                if (!aChair && bChair) return 1;
+
+                const rankA = parseGradeRankValue(a.grade);
+                const rankB = parseGradeRankValue(b.grade);
+                if (rankB !== rankA) return rankB - rankA;
+
+                return (originalIndex.get(a) || 0) - (originalIndex.get(b) || 0);
+            });
+        }
+
+        function getSortedAttendeesList(attendeesArr) {
+            const src = Array.isArray(attendeesArr) ? attendeesArr : [];
+            const sector = sortSectorOfficersBySeniority(src.filter(function (a) { return a.type === 'sector'; }));
+            const guests = src.filter(function (a) { return a.type === 'guest'; }).sort(function (a, b) {
+                return parseGradeRankValue(b.grade) - parseGradeRankValue(a.grade);
+            });
+            return sector.concat(guests);
+        }
+
         function createDefaultState() {
             return {
                 memo: {
@@ -1285,7 +1431,7 @@
                 currentDecisions: [],
                 meetingArchives: [],
                 adminPin: DEFAULT_ADMIN_PIN,
-                attendees: JSON.parse(JSON.stringify(OFFICIAL_SECTOR_OFFICERS))
+                attendees: getSortedAttendeesList(JSON.parse(JSON.stringify(OFFICIAL_SECTOR_OFFICERS)))
             };
         }
 
@@ -1544,7 +1690,8 @@
             merged.currentDecisions = Array.isArray(raw.currentDecisions) ? raw.currentDecisions : [];
             merged.meetingArchives = Array.isArray(raw.meetingArchives) ? raw.meetingArchives : [];
             merged.adminPin = raw.adminPin ? String(raw.adminPin) : DEFAULT_ADMIN_PIN;
-            merged.attendees = (Array.isArray(raw.attendees) && raw.attendees.length) ? raw.attendees : def.attendees;
+            const rawAttendees = (Array.isArray(raw.attendees) && raw.attendees.length) ? raw.attendees : def.attendees;
+            merged.attendees = getSortedAttendeesList(rawAttendees);
             return merged;
         }
 
@@ -1554,7 +1701,7 @@
             appState.attendees.forEach(function (a) { byId[a.id] = a; });
 
             const guests = appState.attendees.filter(function (a) { return a.type === 'guest'; });
-            const updatedSector = serverOfficers.map(function (srv) {
+            const updatedSector = sortSectorOfficersBySeniority(serverOfficers.map(function (srv) {
                 const existing = byId[srv.id];
                 if (existing) {
                     return Object.assign({}, srv, {
@@ -1563,8 +1710,8 @@
                     });
                 }
                 return Object.assign({}, srv);
-            });
-            appState.attendees = updatedSector.concat(guests);
+            }));
+            appState.attendees = getSortedAttendeesList(updatedSector.concat(guests));
         }
 
         function loadLocalFallbackState() {
@@ -1776,10 +1923,12 @@
                     const savedMemo = JSON.parse(JSON.stringify(appState.memo));
                     const savedAttendees = JSON.parse(JSON.stringify(appState.attendees));
                     const savedArchives = JSON.parse(JSON.stringify(appState.meetingArchives || []));
+                    const savedPin = appState.adminPin || DEFAULT_ADMIN_PIN;
                     const fresh = createDefaultState();
                     fresh.memo = savedMemo;
                     fresh.attendees = savedAttendees;
                     fresh.meetingArchives = savedArchives;
+                    fresh.adminPin = savedPin;
                     appState = fresh;
                     recordedAudioBlob = null;
                     recordedAudioFileName = '';
@@ -2973,9 +3122,10 @@
         }
 
         /* ============================================================================
-         * 11. BORANG KEHADIRAN MESYUARAT
+         * 11. BORANG KEHADIRAN MESYUARAT (SUSUNAN KEKANANAN GRED)
          * ============================================================================ */
         function renderAttendanceSection() {
+            appState.attendees = getSortedAttendeesList(appState.attendees);
             const sectorList = appState.attendees.filter(function (a) { return a.type === 'sector'; });
             const guestList = appState.attendees.filter(function (a) { return a.type === 'guest'; });
 
@@ -2990,9 +3140,12 @@
 
             const secBody = document.getElementById('sectorAttendanceBody');
             secBody.innerHTML = sectorList.map(function (a, idx) {
-                return '<tr class="hover:bg-slate-50">' +
+                const isChair = idx === 0;
+                const rowHighlight = isChair ? 'bg-amber-50/60 hover:bg-amber-50' : 'hover:bg-slate-50';
+                const chairPill = isChair ? '<span class="ml-1.5 px-2 py-0.5 rounded-full bg-amber-400 text-ppd-navy text-[10px] font-extrabold uppercase">Pengerusi</span>' : '';
+                return '<tr class="' + rowHighlight + '">' +
                     '<td class="py-3 px-3 text-center font-bold text-slate-500">' + (idx + 1) + '</td>' +
-                    '<td class="py-3 px-3 font-extrabold text-ppd-navy">' + escapeHtml(a.name) + '</td>' +
+                    '<td class="py-3 px-3 font-extrabold text-ppd-navy">' + escapeHtml(a.name) + chairPill + '</td>' +
                     '<td class="py-3 px-3 text-slate-600">' + escapeHtml(a.role) + '</td>' +
                     '<td class="py-3 px-3 font-mono text-xs text-slate-600">' + escapeHtml(a.ic || '-') + '</td>' +
                     '<td class="py-3 px-3 text-center font-bold text-slate-700">' + escapeHtml(a.grade || '-') + '</td>' +
@@ -3094,10 +3247,11 @@
 
         function exportAttendanceWord() {
             const m = appState.memo;
-            const rows = appState.attendees.map(function (a, i) {
+            const sortedAttendees = getSortedAttendeesList(appState.attendees);
+            const rows = sortedAttendees.map(function (a, i) {
                 return '<tr>' +
                     '<td style="text-align:center;">' + (i + 1) + '</td>' +
-                    '<td>' + escapeHtml(a.name) + '</td>' +
+                    '<td>' + escapeHtml(a.name) + (i === 0 ? ' <strong>(Pengerusi)</strong>' : '') + '</td>' +
                     '<td>' + escapeHtml(a.role) + '</td>' +
                     '<td>' + escapeHtml(a.ic || '-') + '</td>' +
                     '<td style="text-align:center;">' + escapeHtml(a.grade || '-') + '</td>' +
@@ -3893,7 +4047,7 @@
                 transcriptEntries: JSON.parse(JSON.stringify(appState.minutesRecorder.transcriptEntries || [])),
                 decisions: JSON.parse(JSON.stringify(appState.currentDecisions || [])),
                 feedbacks: JSON.parse(JSON.stringify(appState.feedbacks || [])),
-                attendees: JSON.parse(JSON.stringify(appState.attendees || [])),
+                attendees: JSON.parse(JSON.stringify(getSortedAttendeesList(appState.attendees || []))),
                 perutusan: JSON.parse(JSON.stringify(appState.perutusan || {})),
                 units: JSON.parse(JSON.stringify(appState.units || {})),
                 minutesLalu: JSON.parse(JSON.stringify(appState.minutes || {})),
@@ -4175,10 +4329,10 @@
                     '</div>' +
                     '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + unitCards + '</div>';
             } else {
-                const atts = arc.attendees || [];
+                const atts = getSortedAttendeesList(arc.attendees || []);
                 const attRows = atts.length ? atts.map(function (a, i) {
-                    return '<tr><td class="py-2 px-3 text-center">' + (i + 1) + '</td><td class="py-2 px-3 font-bold">' + escapeHtml(a.name) + '</td><td class="py-2 px-3">' + escapeHtml(a.role) + '</td><td class="py-2 px-3 font-bold">' + escapeHtml(a.status) + '</td><td class="py-2 px-3">' + escapeHtml(a.reason || '-') + '</td></tr>';
-                }).join('') : '<tr><td colspan="5" class="py-4 text-center text-slate-400 text-xs">Tiada rekod kehadiran disimpan.</td></tr>';
+                    return '<tr><td class="py-2 px-3 text-center">' + (i + 1) + '</td><td class="py-2 px-3 font-bold">' + escapeHtml(a.name) + '</td><td class="py-2 px-3">' + escapeHtml(a.role) + '</td><td class="py-2 px-3 text-center font-bold">' + escapeHtml(a.grade || '-') + '</td><td class="py-2 px-3 font-bold">' + escapeHtml(a.status) + '</td><td class="py-2 px-3">' + escapeHtml(a.reason || '-') + '</td></tr>';
+                }).join('') : '<tr><td colspan="6" class="py-4 text-center text-slate-400 text-xs">Tiada rekod kehadiran disimpan.</td></tr>';
 
                 const trs = arc.transcriptEntries || [];
                 const trHtml = trs.length ? trs.map(function (t) {
@@ -4193,7 +4347,7 @@
                             '<button onclick="downloadArchivedAttendanceWord(\'' + arc.id + '\')" class="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">Muat Turun Kehadiran (.DOC)</button>' +
                         '</div>' +
                     '</div>' +
-                    '<div class="overflow-x-auto border border-slate-200 rounded-2xl max-h-[240px] overflow-y-auto"><table class="w-full text-left border-collapse text-xs"><thead><tr class="bg-ppd-navy text-white text-[11px] uppercase"><th class="py-2 px-3 w-10 text-center">Bil</th><th class="py-2 px-3">Nama</th><th class="py-2 px-3">Jawatan</th><th class="py-2 px-3 w-36">Status</th><th class="py-2 px-3">Catatan</th></tr></thead><tbody class="divide-y divide-slate-200">' + attRows + '</tbody></table></div>' +
+                    '<div class="overflow-x-auto border border-slate-200 rounded-2xl max-h-[240px] overflow-y-auto"><table class="w-full text-left border-collapse text-xs"><thead><tr class="bg-ppd-navy text-white text-[11px] uppercase"><th class="py-2 px-3 w-10 text-center">Bil</th><th class="py-2 px-3">Nama</th><th class="py-2 px-3">Jawatan</th><th class="py-2 px-3 w-16 text-center">Gred</th><th class="py-2 px-3 w-36">Status</th><th class="py-2 px-3">Catatan</th></tr></thead><tbody class="divide-y divide-slate-200">' + attRows + '</tbody></table></div>' +
                     '<div class="space-y-2 pt-2"><h5 class="text-xs font-extrabold uppercase text-ppd-navy">Log Transkrip Suara (' + trs.length + ')</h5><div class="space-y-1.5 max-h-[220px] overflow-y-auto">' + trHtml + '</div></div>';
             }
 
@@ -4244,7 +4398,8 @@
         function downloadArchivedAttendanceWord(archiveId) {
             const arc = (appState.meetingArchives || []).find(function (a) { return a.id === archiveId; });
             if (!arc) return;
-            const rows = (arc.attendees || []).map(function (a, i) {
+            const sortedAtts = getSortedAttendeesList(arc.attendees || []);
+            const rows = sortedAtts.map(function (a, i) {
                 return '<tr><td>' + (i + 1) + '</td><td>' + escapeHtml(a.name) + '</td><td>' + escapeHtml(a.role) + '</td><td>' + escapeHtml(a.ic || '-') + '</td><td>' + escapeHtml(a.grade || '-') + '</td><td>' + escapeHtml(a.status) + '</td><td>' + escapeHtml(a.reason || '') + '</td></tr>';
             }).join('');
             const body = '<div class="header-box"><h2>ARKIB KEHADIRAN MESYUARAT</h2><p><strong>' + escapeHtml(arc.title) + '</strong><br>Pejabat Pendidikan Daerah Bentong • ' + escapeHtml(arc.date || '-') + '</p></div>' +
@@ -4351,9 +4506,10 @@
         function generateOfficialDraftMinutes(notify) {
             const m = appState.memo;
             const rec = appState.minutesRecorder;
-            const presentList = appState.attendees.filter(function (a) { return a.type === 'sector' && (a.status === 'Hadir' || a.status === 'Hadir (Wakil)'); });
-            const absentList = appState.attendees.filter(function (a) { return a.type === 'sector' && a.status === 'Tidak Hadir Bersebab'; });
-            const guestList = appState.attendees.filter(function (a) { return a.type === 'guest'; });
+            const sortedAttendees = getSortedAttendeesList(appState.attendees);
+            const presentList = sortedAttendees.filter(function (a) { return a.type === 'sector' && (a.status === 'Hadir' || a.status === 'Hadir (Wakil)'); });
+            const absentList = sortedAttendees.filter(function (a) { return a.type === 'sector' && a.status === 'Tidak Hadir Bersebab'; });
+            const guestList = sortedAttendees.filter(function (a) { return a.type === 'guest'; });
             const entries = rec.transcriptEntries || [];
 
             const incPerutusan = Boolean(document.getElementById('chkDraftIncludePerutusan') && document.getElementById('chkDraftIncludePerutusan').checked);
@@ -4377,7 +4533,8 @@
             lines.push('KEHADIRAN:');
             if (presentList.length) {
                 presentList.forEach(function (a, i) {
-                    lines.push((i + 1) + '. ' + a.name + ' — ' + a.role + (i === 0 ? ' (Pengerusi)' : ''));
+                    const isChair = a.id === 'off-1' || /timbalan\s+ppd/i.test(a.role || '');
+                    lines.push((i + 1) + '. ' + a.name + ' — ' + a.role + (isChair ? ' (Pengerusi)' : ''));
                 });
             } else {
                 lines.push('1. (Sila tandakan kehadiran pegawai di Menu 6)');
@@ -4564,7 +4721,101 @@
         }
 
         /* ============================================================================
-         * 14. PEMULAAN APLIKASI
+         * 14. ENJIN APLIKASI TELEFON (PWA - INSTALL TO HOME SCREEN)
+         * ============================================================================ */
+        let deferredPwaPrompt = null;
+
+        function initPwaAppSupport() {
+            const iconUrl = 'https://drive.google.com/thumbnail?id=1sc4P8Nnx-A5D2SRq4iNbakvk4O4WGF3a&sz=w512';
+            const manifestObj = {
+                name: 'Dashboard Mesyuarat Sektor Pembelajaran • PPD Bentong',
+                short_name: 'SPB PPD Bentong',
+                description: 'Aplikasi Rasmi Pengurusan Bahan, Kehadiran & Pembentangan Mesyuarat Sektor Pembelajaran PPD Bentong',
+                start_url: window.location.href.split('#')[0],
+                display: 'standalone',
+                orientation: 'any',
+                background_color: '#0f294a',
+                theme_color: '#0f294a',
+                icons: [
+                    { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+                    { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                ]
+            };
+
+            try {
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const linkEl = document.getElementById('pwaManifestLink');
+                if (linkEl) linkEl.href = manifestUrl;
+            } catch (e) {}
+
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                try {
+                    const swCode = [
+                        'self.addEventListener("install", function(e) { self.skipWaiting(); });',
+                        'self.addEventListener("activate", function(e) { e.waitUntil(self.clients.claim()); });',
+                        'self.addEventListener("fetch", function(e) { e.respondWith(fetch(e.request).catch(function() { return new Response("", { status: 503 }); })); });'
+                    ].join('\n');
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(function () {});
+                } catch (e) {}
+            }
+
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone) {
+                const hdrBtn = document.getElementById('btnInstallPwaHeader');
+                const bannerCard = document.getElementById('pwaInstallBannerCard');
+                if (hdrBtn) hdrBtn.classList.add('hidden');
+                if (bannerCard) bannerCard.classList.add('hidden');
+            }
+
+            window.addEventListener('beforeinstallprompt', function (e) {
+                e.preventDefault();
+                deferredPwaPrompt = e;
+            });
+
+            window.addEventListener('appinstalled', function () {
+                deferredPwaPrompt = null;
+                const hdrBtn = document.getElementById('btnInstallPwaHeader');
+                const bannerCard = document.getElementById('pwaInstallBannerCard');
+                if (hdrBtn) hdrBtn.classList.add('hidden');
+                if (bannerCard) bannerCard.classList.add('hidden');
+                showToast('Aplikasi SPB PPD Bentong telah dipasang di skrin telefon!', 'success');
+            });
+        }
+
+        function triggerPwaInstall() {
+            if (deferredPwaPrompt) {
+                deferredPwaPrompt.prompt();
+                deferredPwaPrompt.userChoice.then(function () {
+                    deferredPwaPrompt = null;
+                });
+                return;
+            }
+            const modal = document.getElementById('pwaInstallGuideModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                refreshIcons();
+            }
+        }
+
+        function closePwaGuideModal() {
+            const modal = document.getElementById('pwaInstallGuideModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function dismissPwaBanner() {
+            const bannerCard = document.getElementById('pwaInstallBannerCard');
+            if (bannerCard) bannerCard.classList.add('hidden');
+        }
+
+        /* ============================================================================
+         * 15. PEMULAAN APLIKASI
          * ============================================================================ */
         function renderAllDataViews() {
             applyLogoToAllImages();
@@ -4581,7 +4832,16 @@
             refreshIcons();
         }
 
+        document.addEventListener('keydown', function (e) {
+            const overlay = document.getElementById('presentationOverlay');
+            if (!overlay || overlay.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closePresentation();
+            else if (e.key === 'ArrowRight' || e.key === ' ') nextPresSlide();
+            else if (e.key === 'ArrowLeft') prevPresSlide();
+        });
+
         document.addEventListener('DOMContentLoaded', function () {
+            initPwaAppSupport();
             try {
                 isAdminMode = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
             } catch (e) {}
