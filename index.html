@@ -5058,4 +5058,67 @@
                 bgImg.src = serverLandingBgDataUrl;
             }
         }
-// ... existing code ... -->
+
+        function enterMainDashboard() {
+            const overlay = document.getElementById('landingCoverOverlay');
+            if (overlay) {
+                overlay.classList.add('landing-hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showLandingCover() {
+            const overlay = document.getElementById('landingCoverOverlay');
+            if (overlay) {
+                overlay.classList.remove('landing-hidden');
+                overlay.scrollTop = 0;
+            }
+        }
+
+        /* ============================================================================
+         * 15. PENYELARASAN SEMUA PAPARAN & PERMULAAN APLIKASI
+         * ============================================================================ */
+        function renderAllDataViews() {
+            if (!appState) return;
+            applyLogoToAllImages();
+            applyAdminVisibility();
+            renderHeaderAndHub();
+            renderMemoSection();
+            renderCoreSection();
+            renderFeedbackTable();
+            renderUnitsSection();
+            renderTimbalanSection();
+            renderAttendanceSection();
+            renderRecorderSection();
+            if (activeTab === 'archive') {
+                renderArchivesTab();
+            }
+            refreshIcons();
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closePresentation();
+            } else if (e.key === 'ArrowRight') {
+                const pres = document.getElementById('presentationOverlay');
+                if (pres && !pres.classList.contains('hidden')) nextPresSlide();
+            } else if (e.key === 'ArrowLeft') {
+                const pres = document.getElementById('presentationOverlay');
+                if (pres && !pres.classList.contains('hidden')) prevPresSlide();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', function () {
+            try {
+                isAdminMode = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+            } catch (e) {
+                isAdminMode = false;
+            }
+            initPwaAppSupport();
+            selectLandingPillar(0);
+            refreshIcons();
+            bootApplication();
+        });
+    </script>
+</body>
+</html>
