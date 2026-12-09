@@ -52,6 +52,13 @@
         }
         .landing-gold-glow { animation: pulseGlowGold 3.2s infinite ease-in-out; }
         .landing-logo-float { animation: floatSlow 4.5s infinite ease-in-out; }
+        #landingPhilosophyCard {
+            transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.35s ease;
+        }
+        .philosophy-switching {
+            opacity: 0.45;
+            transform: translateY(4px) scale(0.99);
+        }
         #landingCoverOverlay {
             transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -65,7 +72,7 @@
 <body class="min-h-screen flex flex-col">
 
     <!-- ==================== MUKA HADAPAN INTERAKTIF (LANDING COVER) ==================== -->
-    <div id="landingCoverOverlay" class="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#0f294a] text-white select-none">
+    <div id="landingCoverOverlay" onmousemove="handleLandingParallax(event)" class="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#0f294a] text-white select-none">
         <!-- Lapisan Gambar Latar Belakang Cerah dengan Kesan Parallax -->
         <div class="fixed inset-0 overflow-hidden pointer-events-none">
             <img id="landingBgImage"
@@ -73,8 +80,8 @@
                  onerror="handleLandingBgError(this)"
                  alt="Latar Belakang Tingkap Sektor Pembelajaran PPD Bentong"
                  class="w-full h-full object-cover object-center scale-105 transition-transform duration-300 ease-out opacity-100 brightness-105">
-            <!-- Lapisan Gradien Nipis Supaya Gambar Tingkap & Tasik Cerah Sambil Mengekalkan Kejelasan Teks -->
-            <div class="absolute inset-0 bg-gradient-to-b from-[#08172c]/45 via-[#0f294a]/22 to-[#071324]/55"></div>
+            <!-- Lapisan Gradien Dinamik Yang Bertukar Suasana Cahaya Mengikut Unit -->
+            <div id="landingBgTintOverlay" class="absolute inset-0 transition-all duration-700 bg-gradient-to-b from-[#08172c]/45 via-[#0f294a]/22 to-[#071324]/55"></div>
         </div>
 
         <!-- Bar Atas Muka Hadapan -->
@@ -116,28 +123,28 @@
             <!-- Interaktif Falsafah Dashboard: 5 Pilar Sinergi Sektor Pembelajaran -->
             <div class="w-full max-w-4xl space-y-3 pt-1">
                 <p class="text-[11px] font-extrabold uppercase tracking-widest text-amber-200 drop-shadow">
-                    Sentuh / Klik Pilar Unit Untuk Meneroka Falsafah Sinergi Sektor
+                    Arahkan Tetikus / Klik Pilar Unit Untuk Meneroka Falsafah Sinergi Sektor
                 </p>
                 <div id="landingPillarsRow" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-                    <button type="button" onclick="selectLandingPillar(0)" data-pillar="0" class="landing-pillar-btn px-3.5 py-2 rounded-2xl text-xs font-extrabold border transition backdrop-blur-md bg-amber-400 text-ppd-navy border-amber-300 shadow-lg">
+                    <button type="button" onmouseenter="selectLandingPillar(0)" onclick="selectLandingPillar(0)" data-pillar="0" class="landing-pillar-btn cursor-pointer px-3.5 py-2 rounded-2xl text-xs font-extrabold border transition-all duration-200 backdrop-blur-md bg-amber-400 text-ppd-navy border-amber-300 shadow-lg scale-105">
                         1. SISC+
                     </button>
-                    <button type="button" onclick="selectLandingPillar(1)" data-pillar="1" class="landing-pillar-btn px-3.5 py-2 rounded-2xl text-xs font-bold border transition backdrop-blur-md bg-slate-900/45 hover:bg-slate-900/65 text-white border-white/30">
+                    <button type="button" onmouseenter="selectLandingPillar(1)" onclick="selectLandingPillar(1)" data-pillar="1" class="landing-pillar-btn cursor-pointer px-3.5 py-2 rounded-2xl text-xs font-bold border transition-all duration-200 backdrop-blur-md bg-slate-900/45 hover:bg-slate-900/65 text-white border-white/30">
                         2. Pemulihan Khas
                     </button>
-                    <button type="button" onclick="selectLandingPillar(2)" data-pillar="2" class="landing-pillar-btn px-3.5 py-2 rounded-2xl text-xs font-bold border transition backdrop-blur-md bg-slate-900/45 hover:bg-slate-900/65 text-white border-white/30">
+                    <button type="button" onmouseenter="selectLandingPillar(2)" onclick="selectLandingPillar(2)" data-pillar="2" class="landing-pillar-btn cursor-pointer px-3.5 py-2 rounded-2xl text-xs font-bold border transition-all duration-200 backdrop-blur-md bg-slate-900/45 hover:bg-slate-900/65 text-white border-white/30">
                         3. Pendidikan Khas
                     </button>
-                    <button type="button" onclick="selectLandingPillar(3)" data-pillar="3" class="landing-pillar-btn px-3.5 py-2 rounded-2xl text-xs font-bold border transition backdrop-blur-md bg-slate-900/45 hover:bg-slate-900/65 text-white border-white/30">
+                    <button type="button" onmouseenter="selectLandingPillar(3)" onclick="selectLandingPillar(3)" data-pillar="3" class="landing-pillar-btn cursor-pointer px-3.5 py-2 rounded-2xl text-xs font-bold border transition-all duration-200 backdrop-blur-md bg-slate-900/45 hover:bg-slate-900/65 text-white border-white/30">
                         4. Pendidikan Islam
                     </button>
-                    <button type="button" onclick="selectLandingPillar(4)" data-pillar="4" class="landing-pillar-btn px-3.5 py-2 rounded-2xl text-xs font-bold border transition backdrop-blur-md bg-slate-900/45 hover:bg-slate-900/65 text-white border-white/30">
+                    <button type="button" onmouseenter="selectLandingPillar(4)" onclick="selectLandingPillar(4)" data-pillar="4" class="landing-pillar-btn cursor-pointer px-3.5 py-2 rounded-2xl text-xs font-bold border transition-all duration-200 backdrop-blur-md bg-slate-900/45 hover:bg-slate-900/65 text-white border-white/30">
                         5. USTP
                     </button>
                 </div>
 
                 <!-- Kad Paparan Falsafah Interaktif -->
-                <div id="landingPhilosophyCard" class="mx-auto max-w-2xl p-4 sm:p-5 rounded-3xl bg-slate-950/45 backdrop-blur-md border border-amber-300/40 shadow-xl transition-all duration-300">
+                <div id="landingPhilosophyCard" class="mx-auto max-w-2xl p-4 sm:p-5 rounded-3xl bg-slate-950/50 backdrop-blur-md border border-amber-300/45 shadow-xl">
                     <div class="flex items-center justify-center gap-2 text-amber-300 text-xs font-extrabold uppercase tracking-wider mb-1">
                         <i data-lucide="compass" class="w-4 h-4"></i>
                         <span id="landingPillarTitle">Unit SISC+ • Bimbingan Instruksional</span>
@@ -4955,40 +4962,72 @@
         const LANDING_PHILOSOPHY_PILLARS = [
             {
                 title: 'Unit SISC+ • Bimbingan Instruksional',
-                quote: '"Memacu kecemerlangan pedagogi dan kepimpinan instruksional sekolah daerah Bentong melalui bimbingan berfokus, berdata dan berimpak tinggi."'
+                quote: '"Memacu kecemerlangan pedagogi dan kepimpinan instruksional sekolah daerah Bentong melalui bimbingan berfokus, berdata dan berimpak tinggi."',
+                tint: 'absolute inset-0 transition-all duration-700 bg-gradient-to-b from-[#08172c]/45 via-[#0f294a]/22 to-[#071324]/55'
             },
             {
                 title: 'Unit Pemulihan Khas • Sifar Cicir Literasi & Numerasi',
-                quote: '"Memastikan setiap murid menguasai kemahiran asas 3M secara inklusif agar tiada anak didik Bentong yang tercicir daripada arus perdana pendidikan."'
+                quote: '"Memastikan setiap murid menguasai kemahiran asas 3M secara inklusif agar tiada anak didik Bentong yang tercicir daripada arus perdana pendidikan."',
+                tint: 'absolute inset-0 transition-all duration-700 bg-gradient-to-b from-[#06241c]/45 via-[#064e3b]/22 to-[#041b15]/55'
             },
             {
                 title: 'Unit Pendidikan Khas • Potensi & Kesejahteraan Insan',
-                quote: '"Menyediakan ekosistem pembelajaran mesra murid berkeperluan pendidikan khas yang menyerlahkan bakat, kemenjadian dan kemandirian diri."'
+                quote: '"Menyediakan ekosistem pembelajaran mesra murid berkeperluan pendidikan khas yang menyerlahkan bakat, kemenjadian dan kemandirian diri."',
+                tint: 'absolute inset-0 transition-all duration-700 bg-gradient-to-b from-[#1e1035]/45 via-[#3b0764]/22 to-[#130824]/55'
             },
             {
                 title: 'Unit Pendidikan Islam • Pembinaan Sahsiah & Adab Madani',
-                quote: '"Melahirkan generasi berilmu, berakhlak mulia dan berjiwa rabbani selaras dengan aspirasi pembangunan insan dan kurikulum Pendidikan Islam."'
+                quote: '"Melahirkan generasi berilmu, berakhlak mulia dan berjiwa rabbani selaras dengan aspirasi pembangunan insan dan kurikulum Pendidikan Islam."',
+                tint: 'absolute inset-0 transition-all duration-700 bg-gradient-to-b from-[#291a05]/45 via-[#78350f]/22 to-[#1c1103]/55'
             },
             {
                 title: 'USTP • Pendigitalan & Inovasi Sumber Pendidikan',
-                quote: '"Memperkasa pembudayaan teknologi pendidikan, pelantar DELIMa dan pusat sumber sekolah ke arah pembelajaran digital masa hadapan."'
+                quote: '"Memperkasa pembudayaan teknologi pendidikan, pelantar DELIMa dan pusat sumber sekolah ke arah pembelajaran digital masa hadapan."',
+                tint: 'absolute inset-0 transition-all duration-700 bg-gradient-to-b from-[#042336]/45 via-[#0369a1]/24 to-[#041726]/55'
             }
         ];
+
+        let activeLandingPillarIdx = 0;
 
         function selectLandingPillar(idx) {
             const item = LANDING_PHILOSOPHY_PILLARS[idx] || LANDING_PHILOSOPHY_PILLARS[0];
             const titleEl = document.getElementById('landingPillarTitle');
             const quoteEl = document.getElementById('landingPillarQuote');
-            if (titleEl) titleEl.textContent = item.title;
-            if (quoteEl) quoteEl.textContent = item.quote;
+            const cardEl = document.getElementById('landingPhilosophyCard');
+            const tintEl = document.getElementById('landingBgTintOverlay');
+
+            if (activeLandingPillarIdx !== idx && cardEl) {
+                cardEl.classList.add('philosophy-switching');
+                setTimeout(function () {
+                    if (titleEl) titleEl.textContent = item.title;
+                    if (quoteEl) quoteEl.textContent = item.quote;
+                    cardEl.classList.remove('philosophy-switching');
+                }, 130);
+            } else {
+                if (titleEl) titleEl.textContent = item.title;
+                if (quoteEl) quoteEl.textContent = item.quote;
+            }
+            activeLandingPillarIdx = idx;
+
+            if (tintEl && item.tint) {
+                tintEl.className = item.tint;
+            }
 
             document.querySelectorAll('.landing-pillar-btn').forEach(function (btn, i) {
                 if (i === idx) {
-                    btn.className = 'landing-pillar-btn px-3.5 py-2 rounded-2xl text-xs font-extrabold border transition backdrop-blur-md bg-amber-400 text-ppd-navy border-amber-300 shadow-lg scale-105';
+                    btn.className = 'landing-pillar-btn cursor-pointer px-3.5 py-2 rounded-2xl text-xs font-extrabold border transition-all duration-200 backdrop-blur-md bg-amber-400 text-ppd-navy border-amber-300 shadow-lg scale-105';
                 } else {
-                    btn.className = 'landing-pillar-btn px-3.5 py-2 rounded-2xl text-xs font-bold border transition backdrop-blur-md bg-white/10 hover:bg-white/20 text-white border-white/20';
+                    btn.className = 'landing-pillar-btn cursor-pointer px-3.5 py-2 rounded-2xl text-xs font-bold border transition-all duration-200 backdrop-blur-md bg-slate-900/45 hover:bg-slate-900/65 text-white border-white/30';
                 }
             });
+        }
+
+        function handleLandingParallax(e) {
+            const bgImg = document.getElementById('landingBgImage');
+            if (!bgImg || !e) return;
+            const xRatio = (e.clientX / window.innerWidth - 0.5) * -14;
+            const yRatio = (e.clientY / window.innerHeight - 0.5) * -14;
+            bgImg.style.transform = 'scale(1.06) translate(' + xRatio.toFixed(1) + 'px, ' + yRatio.toFixed(1) + 'px)';
         }
 
         function handleLandingBgError(img) {
