@@ -40,9 +40,130 @@
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Animasi Muka Hadapan Interaktif (Landing Cover) */
+        @keyframes pulseGlowGold {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.45); }
+            50% { box-shadow: 0 0 28px 6px rgba(251, 191, 36, 0.25); }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .landing-gold-glow { animation: pulseGlowGold 3.2s infinite ease-in-out; }
+        .landing-logo-float { animation: floatSlow 4.5s infinite ease-in-out; }
+        #landingCoverOverlay {
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #landingCoverOverlay.landing-hidden {
+            opacity: 0;
+            transform: translateY(-24px) scale(1.02);
+            pointer-events: none;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
+
+    <!-- ==================== MUKA HADAPAN INTERAKTIF (LANDING COVER) ==================== -->
+    <div id="landingCoverOverlay" class="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-[#0f294a] text-white select-none">
+        <!-- Lapisan Gambar Latar Belakang Cerah dengan Kesan Parallax -->
+        <div class="fixed inset-0 overflow-hidden pointer-events-none">
+            <img id="landingBgImage"
+                 src="https://lh3.googleusercontent.com/d/1cbP_Y6zlV8w-auVpeiGnGi5zeaD9sCeh=w1920"
+                 onerror="handleLandingBgError(this)"
+                 alt="Latar Belakang Tingkap Sektor Pembelajaran PPD Bentong"
+                 class="w-full h-full object-cover object-center scale-105 transition-transform duration-300 ease-out opacity-100 brightness-105">
+            <!-- Lapisan Gradien Nipis Supaya Gambar Tingkap & Tasik Cerah Sambil Mengekalkan Kejelasan Teks -->
+            <div class="absolute inset-0 bg-gradient-to-b from-[#08172c]/45 via-[#0f294a]/22 to-[#071324]/55"></div>
+        </div>
+
+        <!-- Bar Atas Muka Hadapan -->
+        <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/45 backdrop-blur-md border border-white/25 text-[11px] font-bold tracking-wider uppercase text-amber-300 shadow">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>Portal Rasmi Digital • PPD Bentong</span>
+            </div>
+            <div id="landingLiveMeetingPill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/45 backdrop-blur-md border border-amber-300/40 text-[11px] font-bold text-amber-200 shadow">
+                <i data-lucide="calendar-check" class="w-3.5 h-3.5 text-amber-300"></i>
+                <span id="landingLiveMeetingText">Mesyuarat Sektor Pembelajaran Bil. 3/2026</span>
+            </div>
+        </div>
+
+        <!-- Kandungan Tengah: Logo PPD Bentong + Tajuk Utama + 5 Pilar Falsafah Interaktif -->
+        <div class="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 my-auto flex flex-col items-center text-center space-y-6">
+            <!-- Logo Rasmi PPD Bentong -->
+            <div class="landing-logo-float w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white/95 p-2.5 shadow-2xl border-2 border-amber-300/80 flex items-center justify-center">
+                <img src="https://drive.google.com/thumbnail?id=1sc4P8Nnx-A5D2SRq4iNbakvk4O4WGF3a&sz=w300"
+                     onerror="handleLogoError(this)"
+                     alt="Logo Rasmi PPD Bentong"
+                     class="ppd-official-logo w-full h-full object-contain">
+                <i data-lucide="landmark" class="logo-fallback-icon hidden w-12 h-12 text-ppd-navy"></i>
+            </div>
+
+            <!-- Tajuk Rasmi Muka Hadapan -->
+            <div class="space-y-2.5 max-w-4xl px-4 py-4 rounded-3xl bg-slate-950/35 backdrop-blur-[3px] border border-white/15 shadow-xl">
+                <p class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] text-amber-300 drop-shadow">
+                    Kementerian Pendidikan Malaysia
+                </p>
+                <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] uppercase">
+                    HALAMAN PENGURUSAN MESYUARAT SEKTOR PEMBELAJARAN PEJABAT PENDIDIKAN DAERAH BENTONG
+                </h1>
+                <p class="text-xs sm:text-sm text-white/95 max-w-2xl mx-auto leading-relaxed drop-shadow">
+                    Ekosistem Digital Bersepadu: Penyelarasan Bahan Unit, Kehadiran Berhierarki, Pembentangan Slaid &amp; Penjanaan Minit Rasmi.
+                </p>
+            </div>
+
+            <!-- Interaktif Falsafah Dashboard: 5 Pilar Sinergi Sektor Pembelajaran -->
+            <div class="w-full max-w-4xl space-y-3 pt-1">
+                <p class="text-[11px] font-extrabold uppercase tracking-widest text-amber-200 drop-shadow">
+                    Sentuh / Klik Pilar Unit Untuk Meneroka Falsafah Sinergi Sektor
+                </p>
+                <div id="landingPillarsRow" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+                    <button type="button" onclick="selectLandingPillar(0)" data-pillar="0" class="landing-pillar-btn px-3.5 py-2 rounded-2xl text-xs font-extrabold border transition backdrop-blur-md bg-amber-400 text-ppd-navy border-amber-300 shadow-lg">
+                        1. SISC+
+                    </button>
+                    <button type="button" onclick="selectLandingPillar(1)" data-pillar="1" class="landing-pillar-btn px-3.5 py-2 rounded-2xl text-xs font-bold border transition backdrop-blur-md bg-slate-900/45 hover:bg-slate-900/65 text-white border-white/30">
+                        2. Pemulihan Khas
+                    </button>
+                    <button type="button" onclick="selectLandingPillar(2)" data-pillar="2" class="landing-pillar-btn px-3.5 py-2 rounded-2xl text-xs font-bold border transition backdrop-blur-md bg-slate-900/45 hover:bg-slate-900/65 text-white border-white/30">
+                        3. Pendidikan Khas
+                    </button>
+                    <button type="button" onclick="selectLandingPillar(3)" data-pillar="3" class="landing-pillar-btn px-3.5 py-2 rounded-2xl text-xs font-bold border transition backdrop-blur-md bg-slate-900/45 hover:bg-slate-900/65 text-white border-white/30">
+                        4. Pendidikan Islam
+                    </button>
+                    <button type="button" onclick="selectLandingPillar(4)" data-pillar="4" class="landing-pillar-btn px-3.5 py-2 rounded-2xl text-xs font-bold border transition backdrop-blur-md bg-slate-900/45 hover:bg-slate-900/65 text-white border-white/30">
+                        5. USTP
+                    </button>
+                </div>
+
+                <!-- Kad Paparan Falsafah Interaktif -->
+                <div id="landingPhilosophyCard" class="mx-auto max-w-2xl p-4 sm:p-5 rounded-3xl bg-slate-950/45 backdrop-blur-md border border-amber-300/40 shadow-xl transition-all duration-300">
+                    <div class="flex items-center justify-center gap-2 text-amber-300 text-xs font-extrabold uppercase tracking-wider mb-1">
+                        <i data-lucide="compass" class="w-4 h-4"></i>
+                        <span id="landingPillarTitle">Unit SISC+ • Bimbingan Instruksional</span>
+                    </div>
+                    <p id="landingPillarQuote" class="text-xs sm:text-sm text-white leading-relaxed">
+                        "Memacu kecemerlangan pedagogi dan kepimpinan instruksional sekolah daerah Bentong melalui bimbingan berfokus, berdata dan berimpak tinggi."
+                    </p>
+                </div>
+            </div>
+
+            <!-- Butang Tunggal Utama Masuk ke Dashboard -->
+            <div class="pt-2">
+                <button type="button" onclick="enterMainDashboard()" class="landing-gold-glow group inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 hover:from-amber-300 hover:to-amber-200 text-ppd-navy font-extrabold text-sm sm:text-base shadow-2xl transition transform hover:scale-[1.03] active:scale-[0.99]">
+                    <span>Masuk ke Halaman Pengurusan Mesyuarat</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5 transition-transform group-hover:translate-x-1"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bar Bawah Muka Hadapan -->
+        <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pb-5 text-center">
+            <p class="text-[11px] font-semibold text-white/90 drop-shadow">
+                Sektor Pembelajaran • Pejabat Pendidikan Daerah Bentong, 28700 Bentong, Pahang Darul Makmur
+            </p>
+        </div>
+    </div>
 
     <!-- ==================== BAR ATAS RASMI PPD BENTONG ==================== -->
     <header class="bg-ppd-navy text-white shadow-lg sticky top-0 z-30 border-b border-amber-400/30">
@@ -51,7 +172,7 @@
                 <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white" aria-label="Buka Menu">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
-                <div class="w-11 h-11 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow">
+                <div onclick="showLandingCover()" class="cursor-pointer w-11 h-11 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow hover:scale-105 transition" title="Kembali ke Muka Hadapan">
                     <img src="https://drive.google.com/thumbnail?id=1sc4P8Nnx-A5D2SRq4iNbakvk4O4WGF3a&sz=w200" onerror="handleLogoError(this)" alt="Logo PPD Bentong" class="ppd-official-logo w-full h-full object-contain">
                     <i data-lucide="landmark" class="logo-fallback-icon hidden w-6 h-6 text-ppd-navy"></i>
                 </div>
@@ -67,6 +188,11 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
+                <button onclick="showLandingCover()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-amber-200 text-xs font-bold transition" title="Papar Muka Hadapan Rasmi">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span class="hidden md:inline">Muka Hadapan</span>
+                </button>
+
                 <span id="globalRecordingBadge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold shadow animate-pulse">
                     <span class="w-2 h-2 rounded-full bg-white"></span>
                     <span>Merakam <span id="globalRecTimer">00:00</span></span>
@@ -1447,6 +1573,7 @@
         let appInitialized = false;
         let driveFolderUrl = '';
         let serverLogoDataUrl = '';
+        let serverLandingBgDataUrl = '';
         let saveTimer = null;
         let pendingConfirmCallback = null;
 
@@ -1757,6 +1884,10 @@
                 }
                 if (res.logoDataUrl) {
                     serverLogoDataUrl = res.logoDataUrl;
+                }
+                if (res.landingBgDataUrl) {
+                    serverLandingBgDataUrl = res.landingBgDataUrl;
+                    applyLandingBgImage();
                 }
                 updateDriveLinkButton(res.folderUrl || '');
                 persistLocalState();
@@ -2349,6 +2480,10 @@
             document.getElementById('headerMeetingMeta').textContent = (m.day || '') + ', ' + (m.date || '') + ' • ' + (m.venue || '');
             document.getElementById('hubHeroTitle').textContent = m.title || 'Mesyuarat Sektor Pembelajaran';
             document.getElementById('hubHeroSubtitle').textContent = 'Rujukan: ' + m.ref + ' • ' + m.day + ', ' + m.date + ' (' + m.time + ') • ' + m.venue;
+            const landingLiveEl = document.getElementById('landingLiveMeetingText');
+            if (landingLiveEl) {
+                landingLiveEl.textContent = (m.title || 'Mesyuarat Sektor Pembelajaran') + (m.date ? (' • ' + m.date) : '');
+            }
 
             let readyItems = 0;
             const totalItems = 9;
@@ -4815,40 +4950,73 @@
         }
 
         /* ============================================================================
-         * 15. PEMULAAN APLIKASI
+         * 14B. MUKA HADAPAN INTERAKTIF (LANDING COVER & FALSAFAH SEKTOR)
          * ============================================================================ */
-        function renderAllDataViews() {
-            applyLogoToAllImages();
-            renderHeaderAndHub();
-            renderMemoSection();
-            renderCoreSection();
-            renderFeedbackTable();
-            renderUnitsSection();
-            renderTimbalanSection();
-            renderAttendanceSection();
-            renderRecorderSection();
-            renderArchivesTab();
-            applyAdminVisibility();
-            refreshIcons();
+        const LANDING_PHILOSOPHY_PILLARS = [
+            {
+                title: 'Unit SISC+ • Bimbingan Instruksional',
+                quote: '"Memacu kecemerlangan pedagogi dan kepimpinan instruksional sekolah daerah Bentong melalui bimbingan berfokus, berdata dan berimpak tinggi."'
+            },
+            {
+                title: 'Unit Pemulihan Khas • Sifar Cicir Literasi & Numerasi',
+                quote: '"Memastikan setiap murid menguasai kemahiran asas 3M secara inklusif agar tiada anak didik Bentong yang tercicir daripada arus perdana pendidikan."'
+            },
+            {
+                title: 'Unit Pendidikan Khas • Potensi & Kesejahteraan Insan',
+                quote: '"Menyediakan ekosistem pembelajaran mesra murid berkeperluan pendidikan khas yang menyerlahkan bakat, kemenjadian dan kemandirian diri."'
+            },
+            {
+                title: 'Unit Pendidikan Islam • Pembinaan Sahsiah & Adab Madani',
+                quote: '"Melahirkan generasi berilmu, berakhlak mulia dan berjiwa rabbani selaras dengan aspirasi pembangunan insan dan kurikulum Pendidikan Islam."'
+            },
+            {
+                title: 'USTP • Pendigitalan & Inovasi Sumber Pendidikan',
+                quote: '"Memperkasa pembudayaan teknologi pendidikan, pelantar DELIMa dan pusat sumber sekolah ke arah pembelajaran digital masa hadapan."'
+            }
+        ];
+
+        function selectLandingPillar(idx) {
+            const item = LANDING_PHILOSOPHY_PILLARS[idx] || LANDING_PHILOSOPHY_PILLARS[0];
+            const titleEl = document.getElementById('landingPillarTitle');
+            const quoteEl = document.getElementById('landingPillarQuote');
+            if (titleEl) titleEl.textContent = item.title;
+            if (quoteEl) quoteEl.textContent = item.quote;
+
+            document.querySelectorAll('.landing-pillar-btn').forEach(function (btn, i) {
+                if (i === idx) {
+                    btn.className = 'landing-pillar-btn px-3.5 py-2 rounded-2xl text-xs font-extrabold border transition backdrop-blur-md bg-amber-400 text-ppd-navy border-amber-300 shadow-lg scale-105';
+                } else {
+                    btn.className = 'landing-pillar-btn px-3.5 py-2 rounded-2xl text-xs font-bold border transition backdrop-blur-md bg-white/10 hover:bg-white/20 text-white border-white/20';
+                }
+            });
         }
 
-        document.addEventListener('keydown', function (e) {
-            const overlay = document.getElementById('presentationOverlay');
-            if (!overlay || overlay.classList.contains('hidden')) return;
-            if (e.key === 'Escape') closePresentation();
-            else if (e.key === 'ArrowRight' || e.key === ' ') nextPresSlide();
-            else if (e.key === 'ArrowLeft') prevPresSlide();
-        });
+        function handleLandingBgError(img) {
+            if (!img) return;
+            if (serverLandingBgDataUrl && img.src !== serverLandingBgDataUrl) {
+                img.src = serverLandingBgDataUrl;
+                return;
+            }
+            const step = parseInt(img.dataset.retryStep || '0', 10);
+            if (step === 0) {
+                img.dataset.retryStep = '1';
+                img.src = 'https://drive.google.com/thumbnail?id=1cbP_Y6zlV8w-auVpeiGnGi5zeaD9sCeh&sz=w1920';
+                return;
+            }
+            if (step === 1) {
+                img.dataset.retryStep = '2';
+                img.src = 'https://drive.google.com/uc?export=view&id=1cbP_Y6zlV8w-auVpeiGnGi5zeaD9sCeh';
+                return;
+            }
+            img.style.display = 'none';
+        }
 
-        document.addEventListener('DOMContentLoaded', function () {
-            initPwaAppSupport();
-            try {
-                isAdminMode = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
-            } catch (e) {}
-            applyAdminVisibility();
-            refreshIcons();
-            bootApplication();
-        });
-    </script>
-</body>
-</html>
+        function applyLandingBgImage() {
+            const bgImg = document.getElementById('landingBgImage');
+            if (!bgImg) return;
+            if (serverLandingBgDataUrl && serverLandingBgDataUrl.startsWith('data:image')) {
+                bgImg.style.display = '';
+                bgImg.src = serverLandingBgDataUrl;
+            }
+        }
+// ... existing code ... -->
